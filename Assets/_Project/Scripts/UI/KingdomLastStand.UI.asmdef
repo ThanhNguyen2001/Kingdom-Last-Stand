@@ -1,0 +1,17 @@
+{
+    "name": "KingdomLastStand.UI",
+    "rootNamespace": "",
+    "references": [
+        "GUID:c9b858a5005ce394cb7ca4fbf1e06406",
+        "GUID:c714eeac5acf00e47aadd73d448f740d"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

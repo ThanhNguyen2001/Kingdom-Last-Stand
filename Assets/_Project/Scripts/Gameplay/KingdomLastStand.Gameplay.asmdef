@@ -1,0 +1,16 @@
+{
+    "name": "KingdomLastStand.Gameplay",
+    "rootNamespace": "",
+    "references": [
+        "GUID:c9b858a5005ce394cb7ca4fbf1e06406"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
