@@ -31,5 +31,11 @@ namespace KingdomLastStand.Core
                 OnDeath?.Invoke();
             }
         }
+
+        public void SetMaxHealth(float value)
+        {
+            maxHealth = value;
+            currentHealth = value;
+        }
     }
 }
