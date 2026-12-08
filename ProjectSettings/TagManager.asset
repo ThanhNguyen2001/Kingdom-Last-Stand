@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -11,11 +11,11 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Enemy
+  - Weapon
+  - Projectile
+  - Placement
+  - Effect
   - 
   - 
   - 
@@ -41,3 +41,26 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 2313664535
+    locked: 0
+  - name: Path
+    uniqueID: 478610135
+    locked: 0
+  - name: Enemy
+    uniqueID: 3069891587
+    locked: 0
+  - name: Weapon
+    uniqueID: 2492385763
+    locked: 0
+  - name: Projectile
+    uniqueID: 2429920383
+    locked: 0
+  - name: Effect
+    uniqueID: 2167897785
+    locked: 0
+  - name: UI
+    uniqueID: 533681819
+    locked: 0
+  m_RenderingLayers:
+  - Default
