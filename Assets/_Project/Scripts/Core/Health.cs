@@ -9,6 +9,7 @@ namespace KingdomLastStand.Core
         [SerializeField]
         private float maxHealth = 100f;
 
+        [SerializeField]
         private float currentHealth;
 
         public Action OnDeath;

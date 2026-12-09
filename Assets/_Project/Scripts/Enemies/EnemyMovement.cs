@@ -1,11 +1,14 @@
 using UnityEngine;
 using KingdomLastStand.Waves;
+using System;
 
 namespace KingdomLastStand.Enemies
 {
     public class EnemyMovement : MonoBehaviour
     {
         [SerializeField] private float moveSpeed = 2f;
+        public event Action ReachedDestination;
+        private bool hasReachedDestination;
 
         private PathManager pathManager;
         private int currentWaypointIndex;
@@ -31,7 +34,16 @@ namespace KingdomLastStand.Enemies
         private void Move()
         {
             if (currentWaypointIndex >= pathManager.WaypointCount)
+            {
+                if (!hasReachedDestination)
+                {
+                    hasReachedDestination = true;
+
+                    ReachedDestination?.Invoke();
+                }
+
                 return;
+            }
 
             Transform targetWaypoint =
                 pathManager.GetWaypoint(currentWaypointIndex);

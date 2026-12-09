@@ -2,6 +2,7 @@ using KingdomLastStand.Core;
 using KingdomLastStand.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using KingdomLastStand.Castles;
 
 namespace KingdomLastStand.Enemies
 {
@@ -9,6 +10,8 @@ namespace KingdomLastStand.Enemies
     {
         [SerializeField] private EnemyData enemyData;
         [SerializeField] private Health health;
+        [SerializeField] private float castleDamage = 1f;
+        private EnemyMovement movement;
 
         public EnemyData Data => enemyData;
 
@@ -20,22 +23,31 @@ namespace KingdomLastStand.Enemies
             }
 
             health.OnDeath += HandleDeath;
+
+            movement = GetComponent<EnemyMovement>();
+
+            movement.ReachedDestination += HandleReachCastle;
         }
 
-        private void Update()
-        {
-            if (Keyboard.current != null &&
-                Keyboard.current.kKey.wasPressedThisFrame)
-            {
-                health.TakeDamage(999999);
-            }
-        }
+        //private void Update()
+        //{
+        //    if (Keyboard.current != null &&
+        //        Keyboard.current.kKey.wasPressedThisFrame)
+        //    {
+        //        health.TakeDamage(999999);
+        //    }
+        //}
 
         private void OnDestroy()
         {
             if (health != null)
             {
                 health.OnDeath -= HandleDeath;
+            }
+
+            if (movement != null)
+            {
+                movement.ReachedDestination -= HandleReachCastle;
             }
         }
 
@@ -48,5 +60,19 @@ namespace KingdomLastStand.Enemies
         {
             Destroy(gameObject);
         }
+
+        private void HandleReachCastle()
+        {
+            Castle castle =
+                FindFirstObjectByType<Castle>();
+
+            if (castle != null)
+            {
+                castle.TakeDamage(castleDamage);
+            }
+
+            Destroy(gameObject);
+        }
+
     }
 }
