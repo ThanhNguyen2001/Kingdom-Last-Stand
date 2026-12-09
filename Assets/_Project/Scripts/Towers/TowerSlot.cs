@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using KingdomLastStand.Managers;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace KingdomLastStand.Towers
@@ -11,6 +12,9 @@ namespace KingdomLastStand.Towers
 
         [SerializeField]
         private BaseTower towerPrefab;
+
+        [SerializeField]
+        private int buildCost = 50;
 
         public bool IsOccupied => currentTower != null;
         private BoxCollider2D slotCollider;
@@ -38,6 +42,20 @@ namespace KingdomLastStand.Towers
         {
             if (IsOccupied)
             {
+                return;
+            }
+
+            EconomyManager economy = FindFirstObjectByType<EconomyManager>();
+
+            if (economy == null)
+            {
+                return;
+            }
+
+            if (!economy.SpendGold(buildCost))
+            {
+                Debug.Log("Not Enough Gold");
+
                 return;
             }
 

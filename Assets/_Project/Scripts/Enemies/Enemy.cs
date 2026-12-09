@@ -1,8 +1,9 @@
+using KingdomLastStand.Castles;
 using KingdomLastStand.Core;
 using KingdomLastStand.Data;
+using KingdomLastStand.Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using KingdomLastStand.Castles;
 
 namespace KingdomLastStand.Enemies
 {
@@ -58,13 +59,19 @@ namespace KingdomLastStand.Enemies
 
         private void HandleDeath()
         {
+            EconomyManager economy = FindFirstObjectByType<EconomyManager>();
+
+            if (economy != null)
+            {
+                economy.AddGold(
+                    enemyData.GoldReward);
+            }
             Destroy(gameObject);
         }
 
         private void HandleReachCastle()
         {
-            Castle castle =
-                FindFirstObjectByType<Castle>();
+            Castle castle = FindFirstObjectByType<Castle>();
 
             if (castle != null)
             {
