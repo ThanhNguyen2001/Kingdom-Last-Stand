@@ -1,5 +1,6 @@
-using UnityEngine;
 using KingdomLastStand.Core;
+using KingdomLastStand.Core.Interfaces;
+using UnityEngine;
 
 namespace KingdomLastStand.Projectiles
 {
@@ -51,12 +52,11 @@ namespace KingdomLastStand.Projectiles
 
         private void HitTarget()
         {
-            Health health =
-                target.GetComponent<Health>();
+            IDamageable damageable = target.GetComponent<IDamageable>();
 
-            if (health != null)
+            if (damageable != null)
             {
-                health.TakeDamage(damage);
+                damageable.TakeDamage(damage);
             }
 
             Destroy(gameObject);

@@ -1,13 +1,24 @@
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace KingdomLastStand.Towers
 {
+    [RequireComponent(typeof(BoxCollider2D))]
     public class TowerSlot : MonoBehaviour
     {
         [SerializeField]
         private BaseTower currentTower;
 
+        [SerializeField]
+        private BaseTower towerPrefab;
+
         public bool IsOccupied => currentTower != null;
+        private BoxCollider2D slotCollider;
+
+        private void Awake()
+        {
+            slotCollider = GetComponent<BoxCollider2D>();
+        }
 
         public void PlaceTower(BaseTower towerPrefab)
         {
@@ -21,6 +32,16 @@ namespace KingdomLastStand.Towers
                 transform.position,
                 Quaternion.identity,
                 transform);
+        }
+
+        public void OnClicked()
+        {
+            if (IsOccupied)
+            {
+                return;
+            }
+
+            PlaceTower(towerPrefab);
         }
     }
 }
