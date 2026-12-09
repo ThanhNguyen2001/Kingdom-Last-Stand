@@ -7,7 +7,7 @@ namespace KingdomLastStand.Core
     {
         private void Start()
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene("Level01");
         }
     }
 }

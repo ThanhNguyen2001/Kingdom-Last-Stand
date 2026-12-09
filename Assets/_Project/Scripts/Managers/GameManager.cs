@@ -1,4 +1,6 @@
 using KingdomLastStand.Core;
+using KingdomLastStand.Events;
+using UnityEngine;
 
 namespace KingdomLastStand.Managers
 {
@@ -14,6 +16,23 @@ namespace KingdomLastStand.Managers
         public void ChangeState(GameState state)
         {
             CurrentState = state;
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.OnLevelWin += HandleLevelWin;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnLevelWin -= HandleLevelWin;
+        }
+
+        private void HandleLevelWin()
+        {
+            ChangeState(GameState.Victory);
+
+            Debug.Log("VICTORY");
         }
     }
 }

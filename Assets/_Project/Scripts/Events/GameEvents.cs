@@ -4,6 +4,8 @@ namespace KingdomLastStand.Events
 {
     public static class GameEvents
     {
+        public static Action OnLevelWin;
+
         public static Action OnGameOver;
 
         public static Action OnWaveComplete;

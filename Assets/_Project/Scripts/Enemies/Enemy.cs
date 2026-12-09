@@ -1,6 +1,7 @@
-using UnityEngine;
-using KingdomLastStand.Data;
 using KingdomLastStand.Core;
+using KingdomLastStand.Data;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace KingdomLastStand.Enemies
 {
@@ -14,15 +15,38 @@ namespace KingdomLastStand.Enemies
         private void Awake()
         {
             if (health == null)
+            {
                 health = GetComponent<Health>();
+            }
+
+            health.OnDeath += HandleDeath;
+        }
+
+        private void Update()
+        {
+            if (Keyboard.current != null &&
+                Keyboard.current.kKey.wasPressedThisFrame)
+            {
+                health.TakeDamage(999999);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (health != null)
+            {
+                health.OnDeath -= HandleDeath;
+            }
         }
 
         private void Start()
         {
-            if (health != null)
-            {
-                health.SetMaxHealth(enemyData.MaxHealth);
-            }
+            health.SetMaxHealth(enemyData.MaxHealth);
+        }
+
+        private void HandleDeath()
+        {
+            Destroy(gameObject);
         }
     }
 }

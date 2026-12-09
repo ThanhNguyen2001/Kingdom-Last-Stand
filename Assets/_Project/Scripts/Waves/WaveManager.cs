@@ -1,7 +1,9 @@
-using System.Collections;
-using UnityEngine;
+using KingdomLastStand.Core;
 using KingdomLastStand.Data;
 using KingdomLastStand.Enemies;
+using KingdomLastStand.Events;
+using System.Collections;
+using UnityEngine;
 
 namespace KingdomLastStand.Waves
 {
@@ -13,9 +15,12 @@ namespace KingdomLastStand.Waves
 
         [SerializeField] private Transform spawnPoint;
 
+        [SerializeField] private int aliveEnemies;
+
+        [SerializeField] private int currentWaveIndex;
         private void Start()
         {
-            StartCoroutine(RunWave(waves[0]));
+            StartCoroutine(RunLevel());
         }
 
         private IEnumerator RunWave(WaveData wave)
@@ -29,6 +34,32 @@ namespace KingdomLastStand.Waves
             }
         }
 
+        private IEnumerator RunLevel()
+        {
+            for (currentWaveIndex = 0;
+                 currentWaveIndex < waves.Length;
+                 currentWaveIndex++)
+            {
+                yield return StartCoroutine(
+                    RunWave(waves[currentWaveIndex]));
+
+                yield return new WaitUntil(
+                    () => aliveEnemies == 0);
+
+                Debug.Log(
+                    $"Wave {currentWaveIndex + 1} Complete");
+            }
+
+            Debug.Log("Level Complete");
+
+            GameEvents.OnLevelWin?.Invoke();    
+        }
+
+        private void HandleEnemyDeath()
+        {
+            aliveEnemies--;
+        }
+
         private void SpawnEnemy(EnemyData data)
         {
             Enemy enemy = Instantiate(
@@ -36,10 +67,13 @@ namespace KingdomLastStand.Waves
                 spawnPoint.position,
                 Quaternion.identity);
 
-            EnemyMovement movement =
-                enemy.GetComponent<EnemyMovement>();
+            aliveEnemies++;
 
-            movement.Initialize(pathManager);
+            enemy.GetComponent<Health>()
+                .OnDeath += HandleEnemyDeath;
+
+            enemy.GetComponent<EnemyMovement>()
+                .Initialize(pathManager);
         }
     }
 }
