@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efffa0d7c3e928c46a1ae04751f45992, type: 3}
   m_Name: GoblinData
   m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Data.EnemyData
-  MaxHealth: 100
-  MoveSpeed: 2
-  GoldReward: 10
+  MaxHealth: 50
+  MoveSpeed: 3
+  GoldReward: 5

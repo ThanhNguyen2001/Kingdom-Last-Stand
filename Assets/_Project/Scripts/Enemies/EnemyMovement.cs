@@ -8,12 +8,13 @@ namespace KingdomLastStand.Enemies
         [SerializeField] private float moveSpeed = 2f;
 
         private PathManager pathManager;
-
         private int currentWaypointIndex;
 
-        private void Start()
+        public void Initialize(PathManager path)
         {
-            pathManager = FindFirstObjectByType<PathManager>();
+            pathManager = path;
+
+            currentWaypointIndex = 0;
 
             transform.position =
                 pathManager.GetWaypoint(0).position;
@@ -21,6 +22,9 @@ namespace KingdomLastStand.Enemies
 
         private void Update()
         {
+            if (pathManager == null)
+                return;
+
             Move();
         }
 
@@ -37,12 +41,9 @@ namespace KingdomLastStand.Enemies
                 targetWaypoint.position,
                 moveSpeed * Time.deltaTime);
 
-            float distance =
-                Vector3.Distance(
+            if (Vector3.Distance(
                     transform.position,
-                    targetWaypoint.position);
-
-            if (distance < 0.05f)
+                    targetWaypoint.position) < 0.05f)
             {
                 currentWaypointIndex++;
             }
