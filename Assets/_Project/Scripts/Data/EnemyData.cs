@@ -1,3 +1,4 @@
+using KingdomLastStand.Enemies;
 using UnityEngine;
 
 namespace KingdomLastStand.Data
@@ -7,6 +8,10 @@ namespace KingdomLastStand.Data
         menuName = "Kingdom Last Stand/Enemy Data")]
     public class EnemyData : ScriptableObject
     {
+
+        [Header("Prefab")]
+        public Enemy Prefab;
+
         [Header("Stats")]
         public float MaxHealth = 100f;
         public float MoveSpeed = 2f;
