@@ -50,7 +50,7 @@ TagManager:
   - name: Enemy
     uniqueID: 3069891587
     locked: 0
-  - name: Weapon
+  - name: Tower
     uniqueID: 2492385763
     locked: 0
   - name: Projectile

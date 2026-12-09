@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: GoblinData
   m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Data.EnemyData
   Prefab: {fileID: 8657283473661563279, guid: a92ab582eb5b6fe45a558469c6ee7904, type: 3}
-  MaxHealth: 50
+  MaxHealth: 100
   MoveSpeed: 3
   GoldReward: 5
