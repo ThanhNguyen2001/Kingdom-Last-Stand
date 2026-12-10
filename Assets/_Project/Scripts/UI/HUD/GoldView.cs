@@ -1,8 +1,8 @@
 using TMPro;
 using UnityEngine;
-using KingdomLastStand.Events;
+using KingdomLastStand.Core.Events;
 
-namespace KingdomLastStand.UI
+namespace KingdomLastStand.UI.HUD
 {
     public class GoldView : MonoBehaviour
     {
@@ -21,8 +21,7 @@ namespace KingdomLastStand.UI
 
         private void UpdateGold(int gold)
         {
-            goldText.text =
-                $"Gold: {gold}";
+            goldText.text = $"Gold: {gold}";
         }
     }
 }

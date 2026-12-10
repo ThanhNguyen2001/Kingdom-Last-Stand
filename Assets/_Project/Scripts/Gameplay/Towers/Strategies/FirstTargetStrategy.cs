@@ -1,4 +1,5 @@
-using KingdomLastStand.Enemies;
+using KingdomLastStand.Gameplay.Enemies;
+using KingdomLastStand.Gameplay.Towers;
 
 namespace KingdomLastStand.Towers.Strategies
 {

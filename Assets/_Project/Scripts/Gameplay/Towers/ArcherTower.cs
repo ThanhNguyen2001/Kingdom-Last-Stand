@@ -1,8 +1,8 @@
 using UnityEngine;
-using KingdomLastStand.Enemies;
-using KingdomLastStand.Projectiles;
+using KingdomLastStand.Gameplay.Enemies;
+using KingdomLastStand.Gameplay.Projectiles;
 
-namespace KingdomLastStand.Towers
+namespace KingdomLastStand.Gameplay.Towers
 {
     public class ArcherTower : BaseTower
     {

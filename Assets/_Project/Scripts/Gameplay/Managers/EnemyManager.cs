@@ -1,16 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
-using KingdomLastStand.Enemies;
+using KingdomLastStand.Gameplay.Enemies;
 
-namespace KingdomLastStand.Managers
+namespace KingdomLastStand.Gameplay.Managers
 {
     public class EnemyManager : MonoBehaviour
     {
-        private readonly List<Enemy> enemies =
-            new();
+        private readonly List<Enemy> enemies = new();
 
-        public IReadOnlyList<Enemy> Enemies =>
-            enemies;
+        public IReadOnlyList<Enemy> Enemies => enemies;
 
         public void Register(Enemy enemy)
         {

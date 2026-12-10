@@ -1,8 +1,8 @@
 using KingdomLastStand.Core;
-using KingdomLastStand.Events;
+using KingdomLastStand.Core.Events;
 using UnityEngine;
 
-namespace KingdomLastStand.Managers
+namespace KingdomLastStand.Gameplay.Managers
 {
     public class GameManager : Singleton<GameManager>
     {

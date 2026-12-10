@@ -1,4 +1,4 @@
-namespace KingdomLastStand.Towers
+namespace KingdomLastStand.Gameplay.Towers
 {
     public enum TowerTargetType
     {

@@ -1,7 +1,7 @@
-using KingdomLastStand.Towers;
+using KingdomLastStand.Gameplay.Towers;
 using UnityEngine;
 
-namespace KingdomLastStand.Data
+namespace KingdomLastStand.Gameplay.Data
 {
     [CreateAssetMenu(
         fileName = "TowerData",

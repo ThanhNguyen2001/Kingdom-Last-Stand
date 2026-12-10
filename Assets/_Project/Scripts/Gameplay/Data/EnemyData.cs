@@ -1,7 +1,7 @@
-using KingdomLastStand.Enemies;
+using KingdomLastStand.Gameplay.Enemies;
 using UnityEngine;
 
-namespace KingdomLastStand.Data
+namespace KingdomLastStand.Gameplay.Data
 {
     [CreateAssetMenu(
         fileName = "EnemyData",

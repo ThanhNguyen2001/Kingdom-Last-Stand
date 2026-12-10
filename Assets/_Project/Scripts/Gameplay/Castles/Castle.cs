@@ -1,8 +1,8 @@
 using UnityEngine;
 using KingdomLastStand.Core;
-using KingdomLastStand.Events;
+using KingdomLastStand.Core.Events;
 
-namespace KingdomLastStand.Castles
+namespace KingdomLastStand.Gameplay.Castles
 {
     [RequireComponent(typeof(Health))]
     public class Castle : MonoBehaviour

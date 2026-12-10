@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace KingdomLastStand.Waves
+namespace KingdomLastStand.Gameplay.Waves
 {
     public class PathManager : MonoBehaviour
     {

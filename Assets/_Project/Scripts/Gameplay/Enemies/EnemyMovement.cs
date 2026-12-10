@@ -1,8 +1,8 @@
 using UnityEngine;
-using KingdomLastStand.Waves;
+using KingdomLastStand.Gameplay.Waves;
 using System;
 
-namespace KingdomLastStand.Enemies
+namespace KingdomLastStand.Gameplay.Enemies
 {
     public class EnemyMovement : MonoBehaviour
     {

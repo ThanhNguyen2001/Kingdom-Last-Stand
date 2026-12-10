@@ -1,6 +1,6 @@
 using System;
 
-namespace KingdomLastStand.Events
+namespace KingdomLastStand.Core.Events
 {
     public static class GameEvents
     {

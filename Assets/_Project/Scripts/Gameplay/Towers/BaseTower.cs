@@ -1,11 +1,11 @@
-using KingdomLastStand.Data;
-using KingdomLastStand.Enemies;
-using KingdomLastStand.Managers;
+using KingdomLastStand.Gameplay.Data;
+using KingdomLastStand.Gameplay.Enemies;
+using KingdomLastStand.Gameplay.Managers;
 using KingdomLastStand.Towers.Strategies;
 using System.Linq;
 using UnityEngine;
 
-namespace KingdomLastStand.Towers
+namespace KingdomLastStand.Gameplay.Towers
 {
     public abstract class BaseTower : MonoBehaviour
     {

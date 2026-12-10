@@ -1,11 +1,11 @@
 using KingdomLastStand.Core;
-using KingdomLastStand.Data;
-using KingdomLastStand.Enemies;
-using KingdomLastStand.Events;
+using KingdomLastStand.Gameplay.Data;
+using KingdomLastStand.Gameplay.Enemies;
+using KingdomLastStand.Core.Events;
 using System.Collections;
 using UnityEngine;
 
-namespace KingdomLastStand.Waves
+namespace KingdomLastStand.Gameplay.Waves
 {
     public class WaveManager : MonoBehaviour
     {

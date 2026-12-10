@@ -1,7 +1,7 @@
 using UnityEngine;
-using KingdomLastStand.Enemies;
+using KingdomLastStand.Gameplay.Enemies;
 
-namespace KingdomLastStand.Waves
+namespace KingdomLastStand.Gameplay.Waves
 {
     public class EnemySpawner : MonoBehaviour
     {

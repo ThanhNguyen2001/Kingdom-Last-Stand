@@ -1,7 +1,7 @@
-﻿using KingdomLastStand.Managers;
+﻿using KingdomLastStand.Gameplay.Managers;
 using UnityEngine;
 
-namespace KingdomLastStand.Towers
+namespace KingdomLastStand.Gameplay.Towers
 {
     [RequireComponent(typeof(BoxCollider2D))]
     public class TowerSlot : MonoBehaviour

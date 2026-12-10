@@ -1,8 +1,8 @@
 using TMPro;
 using UnityEngine;
-using KingdomLastStand.Waves;
+using KingdomLastStand.Gameplay.Waves;
 
-namespace KingdomLastStand.UI
+namespace KingdomLastStand.UI.HUD
 {
     public class WaveView : MonoBehaviour
     {
@@ -14,8 +14,7 @@ namespace KingdomLastStand.UI
 
         private void Update()
         {
-            waveText.text =
-                $"Wave {waveManager.CurrentWave}/{waveManager.TotalWaves}";
+            waveText.text = $"Wave {waveManager.CurrentWave}/{waveManager.TotalWaves}";
         }
     }
 }

@@ -1,10 +1,10 @@
-using KingdomLastStand.Castles;
+using KingdomLastStand.Gameplay.Castles;
 using KingdomLastStand.Core;
-using KingdomLastStand.Data;
-using KingdomLastStand.Managers;
+using KingdomLastStand.Gameplay.Data;
+using KingdomLastStand.Gameplay.Managers;
 using UnityEngine;
 
-namespace KingdomLastStand.Enemies
+namespace KingdomLastStand.Gameplay.Enemies
 {
     public class Enemy : MonoBehaviour
     {

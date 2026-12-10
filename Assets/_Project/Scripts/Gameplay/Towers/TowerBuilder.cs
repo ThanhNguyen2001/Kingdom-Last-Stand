@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace KingdomLastStand.Towers
+namespace KingdomLastStand.Gameplay.Towers
 {
     public class TowerBuilder : MonoBehaviour
     {

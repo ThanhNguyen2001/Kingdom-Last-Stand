@@ -1,8 +1,7 @@
-using KingdomLastStand.Core;
 using KingdomLastStand.Core.Interfaces;
 using UnityEngine;
 
-namespace KingdomLastStand.Projectiles
+namespace KingdomLastStand.Gameplay.Projectiles
 {
     public class ArrowProjectile : MonoBehaviour
     {

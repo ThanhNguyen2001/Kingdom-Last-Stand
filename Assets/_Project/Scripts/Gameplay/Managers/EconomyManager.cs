@@ -1,7 +1,7 @@
 using UnityEngine;
-using KingdomLastStand.Events;
+using KingdomLastStand.Core.Events;
 
-namespace KingdomLastStand.Managers
+namespace KingdomLastStand.Gameplay.Managers
 {
     public class EconomyManager : MonoBehaviour
     {
