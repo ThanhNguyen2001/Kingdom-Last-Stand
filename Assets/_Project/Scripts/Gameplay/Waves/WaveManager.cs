@@ -1,0 +1,82 @@
+using KingdomLastStand.Core;
+using KingdomLastStand.Data;
+using KingdomLastStand.Enemies;
+using KingdomLastStand.Events;
+using System.Collections;
+using UnityEngine;
+
+namespace KingdomLastStand.Waves
+{
+    public class WaveManager : MonoBehaviour
+    {
+        [SerializeField] private WaveData[] waves;
+
+        [SerializeField] private PathManager pathManager;
+
+        [SerializeField] private Transform spawnPoint;
+
+        [SerializeField] private int aliveEnemies;
+
+        [SerializeField] private int currentWaveIndex;
+
+        public int CurrentWave => currentWaveIndex + 1;
+        public int TotalWaves => waves.Length;
+        private void Start()
+        {
+            StartCoroutine(RunLevel());
+        }
+
+        private IEnumerator RunWave(WaveData wave)
+        {
+            for (int i = 0; i < wave.enemyCount; i++)
+            {
+                SpawnEnemy(wave.enemyData);
+
+                yield return new WaitForSeconds(
+                    wave.spawnInterval);
+            }
+        }
+
+        private IEnumerator RunLevel()
+        {
+            for (currentWaveIndex = 0;
+                 currentWaveIndex < waves.Length;
+                 currentWaveIndex++)
+            {
+                yield return StartCoroutine(
+                    RunWave(waves[currentWaveIndex]));
+
+                yield return new WaitUntil(
+                    () => aliveEnemies == 0);
+
+                Debug.Log(
+                    $"Wave {currentWaveIndex + 1} Complete");
+            }
+
+            Debug.Log("Level Complete");
+
+            GameEvents.OnLevelWin?.Invoke();    
+        }
+
+        private void HandleEnemyDeath()
+        {
+            aliveEnemies--;
+        }
+
+        private void SpawnEnemy(EnemyData data)
+        {
+            Enemy enemy = Instantiate(
+                data.Prefab,
+                spawnPoint.position,
+                Quaternion.identity);
+
+            aliveEnemies++;
+
+            enemy.GetComponent<Health>()
+                .OnDeath += HandleEnemyDeath;
+
+            enemy.GetComponent<EnemyMovement>()
+                .Initialize(pathManager);
+        }
+    }
+}

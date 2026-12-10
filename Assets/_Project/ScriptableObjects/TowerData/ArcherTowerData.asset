@@ -15,4 +15,5 @@ MonoBehaviour:
   Damage: 25
   Range: 3
   AttackRate: 1
-  BuildCost: 50
+  BuildCost: 100
+  TargetType: 3
