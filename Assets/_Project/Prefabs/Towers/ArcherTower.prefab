@@ -136,7 +136,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27a84675878e3504f8c5a69a892ad0a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Towers.ArcherTower
-  range: 3
-  attackRate: 1
+  towerData: {fileID: 11400000, guid: 0b6f0481280a3a94c9380d59ac4b6264, type: 2}
   arrowPrefab: {fileID: 7069929171422192230, guid: 177b71b9ea03b0d4c9ba821212aa8918, type: 3}
-  damage: 25

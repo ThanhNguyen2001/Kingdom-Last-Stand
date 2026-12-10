@@ -13,9 +13,6 @@ namespace KingdomLastStand.Towers
         [SerializeField]
         private BaseTower towerPrefab;
 
-        [SerializeField]
-        private int buildCost = 50;
-
         public bool IsOccupied => currentTower != null;
         private BoxCollider2D slotCollider;
 
@@ -52,7 +49,8 @@ namespace KingdomLastStand.Towers
                 return;
             }
 
-            if (!economy.SpendGold(buildCost))
+            int cost = towerPrefab.TowerData.BuildCost;
+            if (!economy.SpendGold(cost))
             {
                 Debug.Log("Not Enough Gold");
 

@@ -12,6 +12,7 @@ namespace KingdomLastStand.Enemies
 
         private PathManager pathManager;
         private int currentWaypointIndex;
+        public int CurrentWaypointIndex => currentWaypointIndex;
 
         public void Initialize(PathManager path)
         {
@@ -43,7 +44,7 @@ namespace KingdomLastStand.Enemies
                 }
 
                 return;
-            }
+            }   
 
             Transform targetWaypoint =
                 pathManager.GetWaypoint(currentWaypointIndex);

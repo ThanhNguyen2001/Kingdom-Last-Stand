@@ -15,6 +15,8 @@ namespace KingdomLastStand.Enemies
         private EnemyMovement movement;
 
         public EnemyData Data => enemyData;
+        public int CurrentWaypointIndex => movement.CurrentWaypointIndex;
+        public Health Health => health;
 
         private void Awake()
         {
