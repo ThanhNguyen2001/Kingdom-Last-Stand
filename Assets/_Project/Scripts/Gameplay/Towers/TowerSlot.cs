@@ -13,12 +13,6 @@ namespace KingdomLastStand.Gameplay.Towers
         private BaseTower towerPrefab;
 
         public bool IsOccupied => currentTower != null;
-        private BoxCollider2D slotCollider;
-
-        private void Awake()
-        {
-            slotCollider = GetComponent<BoxCollider2D>();
-        }
 
         public void PlaceTower(BaseTower towerPrefab)
         {

@@ -10,9 +10,8 @@ namespace KingdomLastStand.Gameplay.Data
     public class TowerData : ScriptableObject
     {
         public int BuildCost;
+        public TowerTargetType TargetType;
 
         public List<TowerLevelData> Levels;
-
-        public TowerTargetType TargetType;
     }
 }

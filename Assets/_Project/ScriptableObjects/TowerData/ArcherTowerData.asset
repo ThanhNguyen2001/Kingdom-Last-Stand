@@ -12,8 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b99bbfb5d7358b4b8da36165abdb4ba, type: 3}
   m_Name: ArcherTowerData
   m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Data.TowerData
-  Damage: 25
-  Range: 3
-  AttackRate: 1
-  BuildCost: 100
+  BuildCost: 50
   TargetType: 3
+  Levels:
+  - Damage: 25
+    Range: 3
+    AttackRate: 1
+    UpgradeCost: 50
+  - Damage: 40
+    Range: 3.5
+    AttackRate: 0.8
+    UpgradeCost: 100
+  - Damage: 60
+    Range: 4
+    AttackRate: 0.6
+    UpgradeCost: 0
