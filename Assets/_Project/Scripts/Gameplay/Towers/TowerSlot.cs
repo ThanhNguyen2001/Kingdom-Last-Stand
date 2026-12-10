@@ -38,6 +38,7 @@ namespace KingdomLastStand.Gameplay.Towers
         {
             if (IsOccupied)
             {
+                UpgradeTower();
                 return;
             }
 
@@ -57,6 +58,27 @@ namespace KingdomLastStand.Gameplay.Towers
             }
 
             PlaceTower(towerPrefab);
+        }
+
+        private void UpgradeTower()
+        {
+            EconomyManager economy =
+                FindFirstObjectByType<EconomyManager>();
+
+            if (economy == null)
+            {
+                return;
+            }
+
+            int cost =
+                currentTower.GetUpgradeCost();
+
+            if (!economy.SpendGold(cost))
+            {
+                return;
+            }
+
+            currentTower.Upgrade();
         }
     }
 }

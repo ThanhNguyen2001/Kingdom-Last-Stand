@@ -10,8 +10,6 @@ namespace KingdomLastStand.Gameplay.Towers
         [SerializeField]
         private ArrowProjectile arrowPrefab;
 
-        private float Damage => towerData.Damage;
-
         protected override void FindTarget()
         {
             Enemy enemy =

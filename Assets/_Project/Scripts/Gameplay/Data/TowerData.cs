@@ -1,4 +1,5 @@
 using KingdomLastStand.Gameplay.Towers;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Data
@@ -8,15 +9,9 @@ namespace KingdomLastStand.Gameplay.Data
         menuName = "Kingdom Last Stand/Tower Data")]
     public class TowerData : ScriptableObject
     {
-        [Header("Stats")]
-        public float Damage = 25f;
+        public int BuildCost;
 
-        public float Range = 3f;
-
-        public float AttackRate = 1f;
-
-        [Header("Economy")]
-        public int BuildCost = 50;
+        public List<TowerLevelData> Levels;
 
         public TowerTargetType TargetType;
     }

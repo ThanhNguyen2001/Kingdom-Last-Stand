@@ -14,11 +14,16 @@ namespace KingdomLastStand.Gameplay.Towers
         private float attackTimer;
         protected Transform currentTarget;
         protected EnemyManager enemyManager;
+        [SerializeField]
+        protected int currentLevel;
 
         public Transform CurrentTarget => currentTarget;
         public TowerData TowerData => towerData;
-        public float Range => towerData.Range;
-        protected float AttackRate => towerData.AttackRate;
+        public float Range => CurrentLevelData.Range;
+        protected float Damage => CurrentLevelData.Damage;
+        protected float AttackRate => CurrentLevelData.AttackRate;
+
+        protected TowerLevelData CurrentLevelData => towerData.Levels[currentLevel];
 
         private ITargetStrategy targetStrategy;
 
@@ -93,6 +98,33 @@ namespace KingdomLastStand.Gameplay.Towers
                 _ =>
                     new NearestTargetStrategy()
             };
+        }
+
+        public bool CanUpgrade()
+        {
+            return currentLevel < towerData.Levels.Count - 1;
+        }
+
+        public int GetUpgradeCost()
+        {
+            if (!CanUpgrade())
+            {
+                return 0;
+            }
+
+            return CurrentLevelData.UpgradeCost;
+        }
+
+        public bool Upgrade()
+        {
+            if (!CanUpgrade())
+            {
+                return false;
+            }
+
+            currentLevel++;
+
+            return true;
         }
 
         private void OnDrawGizmosSelected()
