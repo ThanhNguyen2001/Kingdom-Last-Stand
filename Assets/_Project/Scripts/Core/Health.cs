@@ -38,5 +38,10 @@ namespace KingdomLastStand.Core
             maxHealth = value;
             currentHealth = value;
         }
+
+        public void ResetHealth()
+        {
+            currentHealth = maxHealth;
+        }
     }
 }

@@ -1,6 +1,9 @@
-using UnityEngine;
 using KingdomLastStand.Core.Interfaces;
 using KingdomLastStand.Gameplay.Enemies;
+using KingdomLastStand.Gameplay.Managers;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Projectiles
 {
@@ -47,9 +50,7 @@ namespace KingdomLastStand.Gameplay.Projectiles
 
         private void Explode()
         {
-            Enemy[] enemies =
-                FindObjectsByType<Enemy>(
-                    FindObjectsSortMode.None);
+            Enemy[] enemies = EnemyManager.Instance.Enemies.ToArray();
 
             foreach (Enemy enemy in enemies)
             {
