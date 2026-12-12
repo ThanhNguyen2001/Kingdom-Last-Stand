@@ -3,17 +3,19 @@ using KingdomLastStand.Core.Events;
 using KingdomLastStand.Gameplay.Castles;
 using KingdomLastStand.Gameplay.Data;
 using KingdomLastStand.Gameplay.Managers;
+using KingdomLastStand.Gameplay.Pooling;
 using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Enemies
 {
-    public class Enemy : MonoBehaviour
+    public class Enemy : MonoBehaviour, IPoolable
     {
         [SerializeField] private EnemyData enemyData;
         [SerializeField] private Health health;
         [SerializeField] private float castleDamage = 1f;
         private EnemyMovement movement;
         private EnemyManager enemyManager;
+        private bool initialized;
 
         public EnemyData Data => enemyData;
         public int CurrentWaypointIndex => movement.CurrentWaypointIndex;
@@ -33,8 +35,6 @@ namespace KingdomLastStand.Gameplay.Enemies
             movement.ReachedDestination += HandleReachCastle;
 
             enemyManager = FindFirstObjectByType<EnemyManager>();
-
-            enemyManager?.Register(this);
         }
 
         private void OnDestroy()
@@ -86,7 +86,23 @@ namespace KingdomLastStand.Gameplay.Enemies
 
             enemyManager?.Unregister(this);
 
-            Destroy(gameObject);
+            PoolManager.Instance.Release(enemyData.Prefab, this);
+        }
+
+        public void OnSpawn()
+        {
+            enemyManager ??= EnemyManager.Instance;
+
+            enemyManager.Register(this);
+
+            health.ResetHealth();
+
+            movement.ResetMovement();
+        }
+
+        public void OnDespawn()
+        {
+            enemyManager?.Unregister(this);
         }
     }
 }

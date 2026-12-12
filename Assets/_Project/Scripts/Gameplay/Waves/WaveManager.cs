@@ -1,8 +1,10 @@
 using KingdomLastStand.Core;
+using KingdomLastStand.Core.Events;
 using KingdomLastStand.Gameplay.Data;
 using KingdomLastStand.Gameplay.Enemies;
-using KingdomLastStand.Core.Events;
+using KingdomLastStand.Gameplay.Pooling;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Waves
@@ -34,6 +36,8 @@ namespace KingdomLastStand.Gameplay.Waves
 
         private void Start()
         {
+            CreateEnemyPools();
+
             StartCoroutine(RunLevel());
         }
 
@@ -76,15 +80,38 @@ namespace KingdomLastStand.Gameplay.Waves
 
         private void SpawnEnemy(EnemyData data)
         {
-            Enemy enemy = Instantiate(
-                data.Prefab,
-                spawnPoint.position,
-                Quaternion.identity);
+            Enemy enemy =  PoolManager.Instance.Get(data.Prefab);
+
+            enemy.transform.position = spawnPoint.position;
 
             aliveEnemies++;
 
             enemy.GetComponent<EnemyMovement>()
                 .Initialize(pathManager);
+        }
+
+        private void CreateEnemyPools()
+        {
+            HashSet<EnemyData> uniqueEnemies = new();
+
+            foreach (WaveData wave in waves)
+            {
+                uniqueEnemies.Add(
+                    wave.enemyData);
+            }
+
+            Transform runtimeRoot =
+                GameObject
+                    .Find("Runtime/Enemies")
+                    .transform;
+
+            foreach (EnemyData enemy in uniqueEnemies)
+            {
+                PoolManager.Instance.CreatePool(
+                    enemy.Prefab,
+                    enemy.PoolSize,
+                    runtimeRoot);
+            }
         }
     }
 }

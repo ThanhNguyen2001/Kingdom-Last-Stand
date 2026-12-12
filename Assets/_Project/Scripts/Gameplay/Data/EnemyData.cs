@@ -18,5 +18,8 @@ namespace KingdomLastStand.Gameplay.Data
 
         [Header("Reward")]
         public int GoldReward = 10;
+
+        [Header("Pooling")]
+        public int PoolSize = 30;
     }
 }
