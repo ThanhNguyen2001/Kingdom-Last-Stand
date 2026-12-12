@@ -13,5 +13,7 @@ namespace KingdomLastStand.Core.Events
         public static Action<int> OnEnemyDead;
 
         public static Action<int> OnGoldChanged;
+
+        public static Action OnEnemyRemoved;
     }
 }

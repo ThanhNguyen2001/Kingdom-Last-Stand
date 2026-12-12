@@ -21,6 +21,17 @@ namespace KingdomLastStand.Gameplay.Waves
 
         public int CurrentWave => currentWaveIndex + 1;
         public int TotalWaves => waves.Length;
+
+        private void OnEnable()
+        {
+            GameEvents.OnEnemyRemoved += HandleEnemyRemoved;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.OnEnemyRemoved -= HandleEnemyRemoved;
+        }
+
         private void Start()
         {
             StartCoroutine(RunLevel());
@@ -58,7 +69,7 @@ namespace KingdomLastStand.Gameplay.Waves
             GameEvents.OnLevelWin?.Invoke();    
         }
 
-        private void HandleEnemyDeath()
+        private void HandleEnemyRemoved()
         {
             aliveEnemies--;
         }
@@ -71,9 +82,6 @@ namespace KingdomLastStand.Gameplay.Waves
                 Quaternion.identity);
 
             aliveEnemies++;
-
-            enemy.GetComponent<Health>()
-                .OnDeath += HandleEnemyDeath;
 
             enemy.GetComponent<EnemyMovement>()
                 .Initialize(pathManager);

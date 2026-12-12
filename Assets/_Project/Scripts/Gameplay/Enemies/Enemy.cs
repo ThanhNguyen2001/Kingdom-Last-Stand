@@ -1,5 +1,6 @@
-using KingdomLastStand.Gameplay.Castles;
 using KingdomLastStand.Core;
+using KingdomLastStand.Core.Events;
+using KingdomLastStand.Gameplay.Castles;
 using KingdomLastStand.Gameplay.Data;
 using KingdomLastStand.Gameplay.Managers;
 using UnityEngine;
@@ -47,8 +48,6 @@ namespace KingdomLastStand.Gameplay.Enemies
             {
                 movement.ReachedDestination -= HandleReachCastle;
             }
-
-            enemyManager?.Unregister(this);
         }
 
         private void Start()
@@ -65,7 +64,8 @@ namespace KingdomLastStand.Gameplay.Enemies
                 economy.AddGold(
                     enemyData.GoldReward);
             }
-            Destroy(gameObject);
+
+            RemoveEnemy();
         }
 
         private void HandleReachCastle()
@@ -77,8 +77,16 @@ namespace KingdomLastStand.Gameplay.Enemies
                 castle.TakeDamage(castleDamage);
             }
 
-            Destroy(gameObject);
+            RemoveEnemy();
         }
 
+        private void RemoveEnemy()
+        {
+            GameEvents.OnEnemyRemoved?.Invoke();
+
+            enemyManager?.Unregister(this);
+
+            Destroy(gameObject);
+        }
     }
 }

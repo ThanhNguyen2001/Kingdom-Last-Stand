@@ -18,7 +18,7 @@ namespace KingdomLastStand.Gameplay.Enemies
         {
             pathManager = path;
 
-            currentWaypointIndex = 0;
+            ResetMovement();
 
             transform.position =
                 pathManager.GetWaypoint(0).position;
@@ -60,6 +60,12 @@ namespace KingdomLastStand.Gameplay.Enemies
             {
                 currentWaypointIndex++;
             }
+        }
+
+        public void ResetMovement()
+        {
+            currentWaypointIndex = 0;
+            hasReachedDestination = false;
         }
     }
 }
