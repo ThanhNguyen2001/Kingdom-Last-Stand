@@ -10,6 +10,10 @@ namespace KingdomLastStand.Gameplay.Pooling
             GameObject,
             object> pools = new();
 
+        private readonly Dictionary<
+    Component,
+    object> instancePools = new();
+
         public void CreatePool<T>(
             T prefab,
             int size,
@@ -43,6 +47,32 @@ namespace KingdomLastStand.Gameplay.Pooling
             ((Pool<T>)
                 pools[prefab.gameObject])
                 .Release(instance);
+        }
+
+        public void RegisterInstance<T>(
+    T instance,
+    Pool<T> pool)
+    where T : Component
+        {
+            instancePools[instance] = pool;
+        }
+
+        public void Release<T>(
+    T instance)
+    where T : Component
+        {
+            if (!instancePools.TryGetValue(
+                    instance,
+                    out object pool))
+            {
+                Debug.LogError(
+                    $"Pool not found for {instance.name}");
+
+                return;
+            }
+
+    ((Pool<T>)pool)
+        .Release(instance);
         }
     }
 }

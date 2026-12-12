@@ -1,9 +1,10 @@
 using KingdomLastStand.Core.Interfaces;
+using KingdomLastStand.Gameplay.Pooling;
 using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Projectiles
 {
-    public class ArrowProjectile : MonoBehaviour
+    public class ArrowProjectile : MonoBehaviour, IPoolable
     {
         [SerializeField] private float speed = 10f;
 
@@ -28,7 +29,7 @@ namespace KingdomLastStand.Gameplay.Projectiles
         {
             if (target == null)
             {
-                Destroy(gameObject);
+                PoolManager.Instance.Release(this);
                 return;
             }
 
@@ -58,7 +59,16 @@ namespace KingdomLastStand.Gameplay.Projectiles
                 damageable.TakeDamage(damage);
             }
 
-            Destroy(gameObject);
+            PoolManager.Instance.Release(this);
+        }
+
+        public void OnSpawn()
+        {
+        }
+
+        public void OnDespawn()
+        {
+            target = null;
         }
     }
 }

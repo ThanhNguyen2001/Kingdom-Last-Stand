@@ -31,6 +31,10 @@ namespace KingdomLastStand.Gameplay.Pooling
                     prefab,
                     parent);
 
+            PoolManager.Instance.RegisterInstance(
+    instance,
+    this);
+
             instance.gameObject.SetActive(false);
 
             objects.Enqueue(instance);

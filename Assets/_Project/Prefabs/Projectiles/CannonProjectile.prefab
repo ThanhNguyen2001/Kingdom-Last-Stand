@@ -138,3 +138,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Projectiles.CannonProjectile
   speed: 8
   explosionRadius: 1.5
+  prefabReference: {fileID: 6850730477199365612}

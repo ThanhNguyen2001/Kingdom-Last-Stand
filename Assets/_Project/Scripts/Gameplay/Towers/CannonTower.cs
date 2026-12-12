@@ -1,5 +1,6 @@
-using UnityEngine;
+using KingdomLastStand.Gameplay.Pooling;
 using KingdomLastStand.Gameplay.Projectiles;
+using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Towers
 {
@@ -7,6 +8,26 @@ namespace KingdomLastStand.Gameplay.Towers
     {
         [SerializeField]
         private CannonProjectile projectilePrefab;
+        private bool poolCreated;
+
+        private void Start()
+        {
+            if (poolCreated)
+            {
+                return;
+            }
+
+            Transform runtimeProjectiles =
+                GameObject.Find("Runtime/Projectiles")
+                    .transform;
+
+            PoolManager.Instance.CreatePool(
+                projectilePrefab,
+                30,
+                runtimeProjectiles);
+
+            poolCreated = true;
+        }
 
         protected override void FindTarget()
         {
@@ -25,11 +46,10 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
-            CannonProjectile projectile =
-                Instantiate(
-                    projectilePrefab,
-                    transform.position,
-                    Quaternion.identity);
+            CannonProjectile projectile = PoolManager.Instance.Get(projectilePrefab);
+
+            projectile.transform.position =
+                transform.position;
 
             projectile.Initialize(
                 currentTarget,

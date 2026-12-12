@@ -1,13 +1,14 @@
 using KingdomLastStand.Core.Interfaces;
 using KingdomLastStand.Gameplay.Enemies;
 using KingdomLastStand.Gameplay.Managers;
+using KingdomLastStand.Gameplay.Pooling;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Projectiles
 {
-    public class CannonProjectile : MonoBehaviour
+    public class CannonProjectile : MonoBehaviour, IPoolable
     {
         [SerializeField]
         private float speed = 8f;
@@ -30,7 +31,7 @@ namespace KingdomLastStand.Gameplay.Projectiles
         {
             if (target == null)
             {
-                Destroy(gameObject);
+                PoolManager.Instance.Release(this);
                 return;
             }
 
@@ -70,7 +71,16 @@ namespace KingdomLastStand.Gameplay.Projectiles
                 damageable?.TakeDamage(damage);
             }
 
-            Destroy(gameObject);
+            PoolManager.Instance.Release(this);
+        }
+
+        public void OnSpawn()
+        {
+        }
+
+        public void OnDespawn()
+        {
+            target = null;
         }
     }
 }
