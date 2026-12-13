@@ -1,5 +1,6 @@
 using KingdomLastStand.Core;
 using KingdomLastStand.Core.Events;
+using KingdomLastStand.Gameplay.Buffs;
 using KingdomLastStand.Gameplay.Castles;
 using KingdomLastStand.Gameplay.Data;
 using KingdomLastStand.Gameplay.Managers;
@@ -15,10 +16,17 @@ namespace KingdomLastStand.Gameplay.Enemies
         [SerializeField] private float castleDamage = 1f;
         private EnemyMovement movement;
         private EnemyManager enemyManager;
+        private BuffController buffController;
 
         public EnemyData Data => enemyData;
         public int CurrentWaypointIndex => movement.CurrentWaypointIndex;
         public Health Health => health;
+
+        public BuffController BuffController =>
+    buffController;
+
+        public EnemyMovement Movement =>
+            movement;
 
         private void Awake()
         {
@@ -30,6 +38,8 @@ namespace KingdomLastStand.Gameplay.Enemies
             health.OnDeath += HandleDeath;
 
             movement = GetComponent<EnemyMovement>();
+            buffController =
+    GetComponent<BuffController>();
 
             movement.ReachedDestination += HandleReachCastle;
 

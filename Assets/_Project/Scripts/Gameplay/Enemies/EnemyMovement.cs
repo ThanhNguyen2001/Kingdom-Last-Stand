@@ -7,6 +7,7 @@ namespace KingdomLastStand.Gameplay.Enemies
     public class EnemyMovement : MonoBehaviour
     {
         [SerializeField] private float moveSpeed = 2f;
+        private float speedMultiplier = 1f;
         public event Action ReachedDestination;
         private bool hasReachedDestination;
 
@@ -52,7 +53,7 @@ namespace KingdomLastStand.Gameplay.Enemies
             transform.position = Vector3.MoveTowards(
                 transform.position,
                 targetWaypoint.position,
-                moveSpeed * Time.deltaTime);
+                moveSpeed * speedMultiplier * Time.deltaTime);
 
             if (Vector3.Distance(
                     transform.position,
@@ -66,6 +67,13 @@ namespace KingdomLastStand.Gameplay.Enemies
         {
             currentWaypointIndex = 0;
             hasReachedDestination = false;
+            speedMultiplier = 1f;
+        }
+
+        public void SetSpeedMultiplier(
+    float multiplier)
+        {
+            speedMultiplier = multiplier;
         }
     }
 }
