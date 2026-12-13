@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7481177858766416869}
   - component: {fileID: 8657283473661563279}
   - component: {fileID: 220231880399617341}
+  - component: {fileID: 6166814459301823693}
   m_Layer: 0
   m_Name: Goblin
   m_TagString: Untagged
@@ -48,6 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: KingdomLastStand.Core::KingdomLastStand.Core.Health
   maxHealth: 100
+  currentHealth: 0
 --- !u!114 &8657283473661563279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,6 +64,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Enemies.Enemy
   enemyData: {fileID: 11400000, guid: e1abb792fb7c0604db9a98189108e9f7, type: 2}
   health: {fileID: 7481177858766416869}
+  castleDamage: 1
 --- !u!114 &220231880399617341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75,6 +78,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Enemies.EnemyMovement
   moveSpeed: 2
+--- !u!114 &6166814459301823693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265138995876028073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d605ec3a0e3700746bee761d71c0d69c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Buffs.BuffController
 --- !u!1 &2981063968085792815
 GameObject:
   m_ObjectHideFlags: 0

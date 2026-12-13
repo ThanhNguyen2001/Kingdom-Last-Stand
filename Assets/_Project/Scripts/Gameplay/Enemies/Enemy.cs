@@ -15,7 +15,6 @@ namespace KingdomLastStand.Gameplay.Enemies
         [SerializeField] private float castleDamage = 1f;
         private EnemyMovement movement;
         private EnemyManager enemyManager;
-        private bool initialized;
 
         public EnemyData Data => enemyData;
         public int CurrentWaypointIndex => movement.CurrentWaypointIndex;
@@ -83,8 +82,6 @@ namespace KingdomLastStand.Gameplay.Enemies
         private void RemoveEnemy()
         {
             GameEvents.OnEnemyRemoved?.Invoke();
-
-            enemyManager?.Unregister(this);
 
             PoolManager.Instance.Release(enemyData.Prefab, this);
         }
