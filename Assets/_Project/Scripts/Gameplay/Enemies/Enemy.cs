@@ -109,6 +109,7 @@ namespace KingdomLastStand.Gameplay.Enemies
 
         public void OnDespawn()
         {
+            buffController?.ClearBuffs();
             enemyManager?.Unregister(this);
         }
     }

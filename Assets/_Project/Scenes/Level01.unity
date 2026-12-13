@@ -1688,7 +1688,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Towers.TowerSlot
   currentTower: {fileID: 0}
-  towerPrefab: {fileID: 6304473675824959596, guid: bd709bf772bee2f479cf2305e7eb54e3, type: 3}
+  towerPrefab: {fileID: 104696193429501719, guid: 30dd668d4eff27b42b9e949d3184a24a, type: 3}
 --- !u!61 &1691175133
 BoxCollider2D:
   m_ObjectHideFlags: 0
