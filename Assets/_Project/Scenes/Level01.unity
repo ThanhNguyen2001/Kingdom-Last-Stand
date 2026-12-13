@@ -1363,7 +1363,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c3f40b8641f5e4da83a9e0f68b2dfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::FreezeDebug
-  enemy: {fileID: 8657283473661563279, guid: a92ab582eb5b6fe45a558469c6ee7904, type: 3}
+  enemy: {fileID: 0}
 --- !u!4 &1076904573
 Transform:
   m_ObjectHideFlags: 0

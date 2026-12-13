@@ -3,6 +3,7 @@ using KingdomLastStand.Core.Events;
 using KingdomLastStand.Gameplay.Buffs;
 using KingdomLastStand.Gameplay.Castles;
 using KingdomLastStand.Gameplay.Data;
+using KingdomLastStand.Gameplay.FSM;
 using KingdomLastStand.Gameplay.Managers;
 using KingdomLastStand.Gameplay.Pooling;
 using UnityEngine;
@@ -17,6 +18,8 @@ namespace KingdomLastStand.Gameplay.Enemies
         private EnemyMovement movement;
         private EnemyManager enemyManager;
         private BuffController buffController;
+        private EnemyStateMachine stateMachine;
+        
 
         public EnemyData Data => enemyData;
         public int CurrentWaypointIndex => movement.CurrentWaypointIndex;
@@ -44,6 +47,9 @@ namespace KingdomLastStand.Gameplay.Enemies
             movement.ReachedDestination += HandleReachCastle;
 
             enemyManager = FindFirstObjectByType<EnemyManager>();
+
+            stateMachine =
+    new EnemyStateMachine();
         }
 
         private void OnDestroy()
@@ -74,7 +80,9 @@ namespace KingdomLastStand.Gameplay.Enemies
                     enemyData.GoldReward);
             }
 
-            RemoveEnemy();
+            stateMachine.ChangeState(
+    new DieState(
+        RemoveEnemy));
         }
 
         private void HandleReachCastle()
@@ -105,6 +113,10 @@ namespace KingdomLastStand.Gameplay.Enemies
             health.ResetHealth();
 
             movement.ResetMovement();
+
+            stateMachine.ChangeState(
+    new MoveState(
+        movement));
         }
 
         public void OnDespawn()
