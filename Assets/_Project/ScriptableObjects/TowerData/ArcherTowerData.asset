@@ -19,11 +19,17 @@ MonoBehaviour:
     Range: 3
     AttackRate: 1
     UpgradeCost: 50
+    BuffDuration: 0
+    BuffValue: 0
   - Damage: 40
     Range: 3.5
     AttackRate: 0.8
     UpgradeCost: 100
+    BuffDuration: 0
+    BuffValue: 0
   - Damage: 60
     Range: 4
     AttackRate: 0.6
     UpgradeCost: 0
+    BuffDuration: 0
+    BuffValue: 0

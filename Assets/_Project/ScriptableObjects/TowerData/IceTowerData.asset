@@ -14,4 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Data.TowerData
   BuildCost: 0
   TargetType: 0
-  Levels: []
+  Levels:
+  - Damage: 5
+    Range: 3
+    AttackRate: 1
+    UpgradeCost: 50
+    BuffDuration: 2
+    BuffValue: 0.5
+  - Damage: 8
+    Range: 3.5
+    AttackRate: 0.9
+    UpgradeCost: 75
+    BuffDuration: 2.5
+    BuffValue: 0.4
+  - Damage: 12
+    Range: 4
+    AttackRate: 0.8
+    UpgradeCost: 0
+    BuffDuration: 3
+    BuffValue: 0.3
