@@ -12,5 +12,11 @@ namespace KingdomLastStand.Gameplay.Data
         public float AttackRate;
 
         public int UpgradeCost;
+
+        [Header("Buff")]
+        public float BuffDuration;
+
+        [Range(0f, 1f)]
+        public float BuffValue;
     }
 }

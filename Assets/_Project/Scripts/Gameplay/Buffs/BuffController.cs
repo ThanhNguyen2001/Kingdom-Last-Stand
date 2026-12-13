@@ -64,5 +64,19 @@ namespace KingdomLastStand.Gameplay.Buffs
 
             activeBuffs.Clear();
         }
+
+        public bool HasBuff(
+    BuffType type)
+        {
+            foreach (IBuff buff in activeBuffs)
+            {
+                if (buff.Type == type)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 }

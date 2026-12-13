@@ -21,6 +21,12 @@ namespace KingdomLastStand.Gameplay.Towers
         public TowerData TowerData => towerData;
         public float Range => CurrentLevelData.Range;
         protected float Damage => CurrentLevelData.Damage;
+
+        protected float BuffDuration =>
+    CurrentLevelData.BuffDuration;
+
+        protected float BuffValue =>
+            CurrentLevelData.BuffValue;
         protected float AttackRate => CurrentLevelData.AttackRate;
 
         protected TowerLevelData CurrentLevelData => towerData.Levels[currentLevel];
