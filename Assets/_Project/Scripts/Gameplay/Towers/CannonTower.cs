@@ -17,26 +17,39 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
-            Transform runtimeProjectiles =
-                GameObject.Find("Runtime/Projectiles")
-                    .transform;
+            if (projectilePrefab == null)
+            {
+                Debug.LogError($"Cannon projectile prefab is missing on {name}", this);
+                return;
+            }
 
-            PoolManager.Instance.CreatePool(
-                projectilePrefab,
-                30,
-                runtimeProjectiles);
+            Transform runtimeProjectiles = FindOrCreateProjectileRoot();
 
-            poolCreated = true;
+            if (runtimeProjectiles != null)
+            {
+                PoolManager.Instance?.CreatePool(projectilePrefab, 30, runtimeProjectiles);
+                poolCreated = true;
+            }
+        }
+
+        private Transform FindOrCreateProjectileRoot()
+        {
+            GameObject runtime = GameObject.Find("Runtime") ?? new GameObject("Runtime");
+            Transform root = runtime.transform.Find("Projectiles");
+
+            if (root == null)
+            {
+                root = new GameObject("Projectiles").transform;
+                root.SetParent(runtime.transform);
+            }
+
+            return root;
         }
 
         protected override void FindTarget()
         {
             var enemy = FindTargetEnemy();
-
-            currentTarget =
-                enemy != null
-                ? enemy.transform
-                : null;
+            currentTarget = enemy != null ? enemy.transform : null;
         }
 
         protected override void Attack()
@@ -46,14 +59,17 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
-            CannonProjectile projectile = PoolManager.Instance.Get(projectilePrefab);
+            CannonProjectile projectile = PoolManager.Instance != null
+                ? PoolManager.Instance.Get(projectilePrefab)
+                : null;
 
-            projectile.transform.position =
-                transform.position;
+            if (projectile == null)
+            {
+                return;
+            }
 
-            projectile.Initialize(
-                currentTarget,
-                Damage);
+            projectile.transform.position = transform.position;
+            projectile.Initialize(currentTarget, Damage);
         }
     }
 }

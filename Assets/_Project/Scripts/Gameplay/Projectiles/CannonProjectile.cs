@@ -12,16 +12,12 @@ namespace KingdomLastStand.Gameplay.Projectiles
     {
         [SerializeField]
         private float speed = 8f;
-
         [SerializeField]
         private float explosionRadius = 1.5f;
-
         private Transform target;
         private float damage;
 
-        public void Initialize(
-            Transform target,
-            float damage)
+        public void Initialize(Transform target, float damage)
         {
             this.target = target;
             this.damage = damage;
@@ -35,15 +31,10 @@ namespace KingdomLastStand.Gameplay.Projectiles
                 return;
             }
 
-            transform.position =
-                Vector3.MoveTowards(
-                    transform.position,
-                    target.position,
-                    speed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, 
+                target.position, speed * Time.deltaTime);
 
-            if (Vector3.Distance(
-                    transform.position,
-                    target.position) < 0.1f)
+            if (Vector3.Distance(transform.position, target.position) < 0.1f)
             {
                 Explode();
             }
@@ -51,23 +42,24 @@ namespace KingdomLastStand.Gameplay.Projectiles
 
         private void Explode()
         {
+            if (EnemyManager.Instance == null)
+            {
+                PoolManager.Instance?.Release(this);
+                return;
+            }
+
             Enemy[] enemies = EnemyManager.Instance.Enemies.ToArray();
 
             foreach (Enemy enemy in enemies)
             {
-                float distance =
-                    Vector2.Distance(
-                        transform.position,
-                        enemy.transform.position);
+                float distance = Vector2.Distance(transform.position, enemy.transform.position);
 
                 if (distance > explosionRadius)
                 {
                     continue;
                 }
 
-                IDamageable damageable =
-                    enemy.GetComponent<IDamageable>();
-
+                IDamageable damageable = enemy.GetComponent<IDamageable>();
                 damageable?.TakeDamage(damage);
             }
 

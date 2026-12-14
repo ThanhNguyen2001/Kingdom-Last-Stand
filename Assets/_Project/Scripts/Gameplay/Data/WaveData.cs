@@ -2,9 +2,7 @@ using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Data
 {
-    [CreateAssetMenu(
-        fileName = "WaveData",
-        menuName = "Kingdom Last Stand/Wave Data")]
+    [CreateAssetMenu(fileName = "WaveData", menuName = "KingdomLastStand/WaveData")]
     public class WaveData : ScriptableObject
     {
         public EnemyData enemyData;

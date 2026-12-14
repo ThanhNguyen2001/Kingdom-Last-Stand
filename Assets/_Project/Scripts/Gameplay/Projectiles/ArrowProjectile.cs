@@ -7,14 +7,10 @@ namespace KingdomLastStand.Gameplay.Projectiles
     public class ArrowProjectile : MonoBehaviour, IPoolable
     {
         [SerializeField] private float speed = 10f;
-
         private Transform target;
-
         private float damage;
 
-        public void Initialize(
-            Transform target,
-            float damage)
+        public void Initialize(Transform target, float damage)
         {
             this.target = target;
             this.damage = damage;
@@ -33,16 +29,9 @@ namespace KingdomLastStand.Gameplay.Projectiles
                 return;
             }
 
-            transform.position =
-                Vector3.MoveTowards(
-                    transform.position,
-                    target.position,
-                    speed * Time.deltaTime);
-
-            float distance =
-                Vector3.Distance(
-                    transform.position,
-                    target.position);
+            transform.position = Vector3.MoveTowards(transform.position, 
+                target.position, speed * Time.deltaTime);
+            float distance = Vector3.Distance(transform.position, target.position);
 
             if (distance < 0.1f)
             {

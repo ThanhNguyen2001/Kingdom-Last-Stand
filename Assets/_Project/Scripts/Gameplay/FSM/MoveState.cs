@@ -6,8 +6,7 @@ namespace KingdomLastStand.Gameplay.FSM
     {
         private readonly EnemyMovement movement;
 
-        public MoveState(
-            EnemyMovement movement)
+        public MoveState(EnemyMovement movement)
         {
             this.movement = movement;
         }

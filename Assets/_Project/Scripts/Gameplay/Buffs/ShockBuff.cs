@@ -5,14 +5,11 @@ namespace KingdomLastStand.Gameplay.Buffs
     public class ShockBuff : BaseBuff
     {
         private readonly EnemyMovement movement;
+        public override BuffType Type => BuffType.Shock;
 
-        public override BuffType Type =>
-            BuffType.Shock;
+        public override float SpeedMultiplier => 0f;
 
-        public ShockBuff(
-            EnemyMovement movement,
-            float duration)
-            : base(duration)
+        public ShockBuff(EnemyMovement movement, float duration) : base(duration)
         {
             this.movement = movement;
         }

@@ -8,10 +8,8 @@ namespace KingdomLastStand.Gameplay.Towers
     {
         [SerializeField]
         private BaseTower currentTower;
-
         [SerializeField]
         private BaseTower towerPrefab;
-
         public bool IsOccupied => currentTower != null;
 
         public void PlaceTower(BaseTower towerPrefab)
@@ -21,11 +19,7 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
-            currentTower = Instantiate(
-                towerPrefab,
-                transform.position,
-                Quaternion.identity,
-                transform);
+            currentTower = Instantiate(towerPrefab, transform.position, Quaternion.identity, transform);
         }
 
         public void OnClicked()
@@ -33,6 +27,12 @@ namespace KingdomLastStand.Gameplay.Towers
             if (IsOccupied)
             {
                 UpgradeTower();
+                return;
+            }
+
+            if (towerPrefab == null || towerPrefab.TowerData == null)
+            {
+                Debug.LogError($"Tower prefab or TowerData is missing on {name}", this);
                 return;
             }
 
@@ -44,10 +44,15 @@ namespace KingdomLastStand.Gameplay.Towers
             }
 
             int cost = towerPrefab.TowerData.BuildCost;
-            if (!economy.SpendGold(cost))
+
+            if (cost > 0 && !economy.SpendGold(cost))
             {
                 Debug.Log("Not Enough Gold");
+                return;
+            }
 
+            if (cost <= 0 && !economy.SpendGold(0))
+            {
                 return;
             }
 
@@ -56,18 +61,21 @@ namespace KingdomLastStand.Gameplay.Towers
 
         private void UpgradeTower()
         {
-            EconomyManager economy =
-                FindFirstObjectByType<EconomyManager>();
+            if (currentTower == null || !currentTower.CanUpgrade())
+            {
+                return;
+            }
+
+            EconomyManager economy = FindFirstObjectByType<EconomyManager>();
 
             if (economy == null)
             {
                 return;
             }
 
-            int cost =
-                currentTower.GetUpgradeCost();
+            int cost = currentTower.GetUpgradeCost();
 
-            if (!economy.SpendGold(cost))
+            if (cost <= 0 || !economy.SpendGold(cost))
             {
                 return;
             }

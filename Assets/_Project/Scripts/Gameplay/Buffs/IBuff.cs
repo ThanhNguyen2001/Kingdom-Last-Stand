@@ -6,6 +6,8 @@ namespace KingdomLastStand.Gameplay.Buffs
 
         bool IsFinished { get; }
 
+        float SpeedMultiplier { get; }
+
         void Apply();
 
         void Tick(float deltaTime);

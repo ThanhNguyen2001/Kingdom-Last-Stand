@@ -5,12 +5,9 @@ namespace KingdomLastStand.Towers.Strategies
 {
     public class HighestHpTargetStrategy : ITargetStrategy
     {
-        public Enemy SelectTarget(
-            Enemy[] enemies,
-            BaseTower tower)
+        public Enemy SelectTarget(Enemy[] enemies, BaseTower tower)
         {
             Enemy result = null;
-
             float highestHp = 0f;
 
             foreach (Enemy enemy in enemies)
@@ -20,8 +17,7 @@ namespace KingdomLastStand.Towers.Strategies
                     continue;
                 }
 
-                float hp =
-                    enemy.Health.CurrentHealth;
+                float hp = enemy.Health.CurrentHealth;
 
                 if (hp > highestHp)
                 {

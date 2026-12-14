@@ -15,14 +15,8 @@ namespace KingdomLastStand.Gameplay.Waves
 
         private void SpawnEnemy()
         {
-            Enemy enemy = Instantiate(
-                enemyPrefab,
-                transform.position,
-                Quaternion.identity);
-
-            EnemyMovement movement =
-                enemy.GetComponent<EnemyMovement>();
-
+            Enemy enemy = Instantiate(enemyPrefab, transform.position, Quaternion.identity);
+            EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
             movement.Initialize(pathManager);
         }
     }

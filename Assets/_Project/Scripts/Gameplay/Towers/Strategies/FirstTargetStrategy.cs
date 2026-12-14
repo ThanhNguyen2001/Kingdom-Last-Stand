@@ -5,12 +5,9 @@ namespace KingdomLastStand.Towers.Strategies
 {
     public class FirstTargetStrategy : ITargetStrategy
     {
-        public Enemy SelectTarget(
-            Enemy[] enemies,
-            BaseTower tower)
+        public Enemy SelectTarget(Enemy[] enemies, BaseTower tower)
         {
             Enemy result = null;
-
             int furthestWaypoint = -1;
 
             foreach (Enemy enemy in enemies)
@@ -20,12 +17,9 @@ namespace KingdomLastStand.Towers.Strategies
                     continue;
                 }
 
-                if (enemy.CurrentWaypointIndex >
-                    furthestWaypoint)
+                if (enemy.CurrentWaypointIndex > furthestWaypoint)
                 {
-                    furthestWaypoint =
-                        enemy.CurrentWaypointIndex;
-
+                    furthestWaypoint = enemy.CurrentWaypointIndex;
                     result = enemy;
                 }
             }

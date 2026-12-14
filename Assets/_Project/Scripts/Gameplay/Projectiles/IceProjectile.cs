@@ -6,26 +6,16 @@ using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Projectiles
 {
-    public class IceProjectile :
-        MonoBehaviour,
-        IPoolable
+    public class IceProjectile : MonoBehaviour, IPoolable
     {
         [SerializeField]
         private float speed = 8f;
-
         private Transform target;
-
         private float damage;
-
         private float freezeDuration;
-
         private float slowMultiplier;
 
-        public void Initialize(
-            Transform target,
-            float damage,
-            float freezeDuration,
-            float slowMultiplier)
+        public void Initialize(Transform target, float damage, float freezeDuration, float slowMultiplier)
         {
             this.target = target;
             this.damage = damage;
@@ -46,15 +36,10 @@ namespace KingdomLastStand.Gameplay.Projectiles
                 return;
             }
 
-            transform.position =
-                Vector3.MoveTowards(
-                    transform.position,
-                    target.position,
-                    speed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, 
+                target.position, speed * Time.deltaTime);
 
-            if (Vector3.Distance(
-                    transform.position,
-                    target.position) < 0.1f)
+            if (Vector3.Distance(transform.position, target.position) < 0.1f)
             {
                 HitTarget();
             }
@@ -62,21 +47,13 @@ namespace KingdomLastStand.Gameplay.Projectiles
 
         private void HitTarget()
         {
-            IDamageable damageable =
-                target.GetComponent<IDamageable>();
-
+            IDamageable damageable = target.GetComponent<IDamageable>();
             damageable?.TakeDamage(damage);
-
-            Enemy enemy =
-                target.GetComponent<Enemy>();
+            Enemy enemy = target.GetComponent<Enemy>();
 
             if (enemy != null)
             {
-                enemy.BuffController.AddBuff(
-                    new FreezeBuff(
-                        enemy.Movement,
-                        freezeDuration,
-                        slowMultiplier));
+                enemy.BuffController.AddBuff(new FreezeBuff(enemy.Movement, freezeDuration, slowMultiplier));
             }
 
             PoolManager.Instance.Release(this);

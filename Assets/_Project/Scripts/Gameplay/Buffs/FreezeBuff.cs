@@ -8,24 +8,19 @@ namespace KingdomLastStand.Gameplay.Buffs
 
         private readonly float slowMultiplier;
 
-        public override BuffType Type =>
-            BuffType.Freeze;
+        public override BuffType Type => BuffType.Freeze;
 
-        public FreezeBuff(
-            EnemyMovement movement,
-            float duration,
-            float slowMultiplier)
-            : base(duration)
+        public override float SpeedMultiplier => slowMultiplier;
+
+        public FreezeBuff(EnemyMovement movement, float duration, float slowMultiplier) : base(duration)
         {
             this.movement = movement;
-            this.slowMultiplier =
-                slowMultiplier;
+            this.slowMultiplier = slowMultiplier;
         }
 
         public override void Apply()
         {
-            movement.SetSpeedMultiplier(
-                slowMultiplier);
+            movement.SetSpeedMultiplier(slowMultiplier);
         }
 
         public override void Remove()

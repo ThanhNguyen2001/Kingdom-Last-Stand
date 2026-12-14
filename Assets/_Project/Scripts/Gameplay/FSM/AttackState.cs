@@ -5,14 +5,10 @@ namespace KingdomLastStand.Gameplay.FSM
     public class AttackState : IEnemyState
     {
         private readonly Castle castle;
-
         private readonly float damage;
-
         private bool attacked;
 
-        public AttackState(
-            Castle castle,
-            float damage)
+        public AttackState(Castle castle, float damage)
         {
             this.castle = castle;
             this.damage = damage;
@@ -26,7 +22,6 @@ namespace KingdomLastStand.Gameplay.FSM
             }
 
             castle.TakeDamage(damage);
-
             attacked = true;
         }
 

@@ -11,20 +11,12 @@ public class BurnDebug : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.B))
         {
-            enemy.BuffController.AddBuff(
-                new BurnBuff(
-                    enemy.Health,
-                    3f,
-                    3f));
+            enemy.BuffController.AddBuff(new BurnBuff(enemy.Health, 3f, 3f));
         }
 
         if (Input.GetKeyDown(KeyCode.P))
         {
-            enemy.BuffController.AddBuff(
-                new PoisonBuff(
-                    enemy.Health,
-                    5f,
-                    5f));
+            enemy.BuffController.AddBuff(new PoisonBuff(enemy.Health, 5f, 5f));
         }
     }
 }

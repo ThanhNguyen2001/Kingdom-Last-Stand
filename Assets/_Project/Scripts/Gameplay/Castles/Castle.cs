@@ -16,23 +16,31 @@ namespace KingdomLastStand.Gameplay.Castles
 
         private void OnEnable()
         {
-            health.OnDeath += HandleDeath;
+            if (health != null)
+            {
+                health.OnDeath += HandleDeath;
+            }
         }
 
         private void OnDisable()
         {
-            health.OnDeath -= HandleDeath;
+            if (health != null)
+            {
+                health.OnDeath -= HandleDeath;
+            }
         }
 
         public void TakeDamage(float damage)
         {
-            health.TakeDamage(damage);
+            if (health != null)
+            {
+                health.TakeDamage(damage);
+            }
         }
 
         private void HandleDeath()
         {
             Debug.Log("Castle Destroyed");
-
             GameEvents.OnGameOver?.Invoke();
         }
     }

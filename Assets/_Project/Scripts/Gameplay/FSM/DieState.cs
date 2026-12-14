@@ -6,8 +6,7 @@ namespace KingdomLastStand.Gameplay.FSM
     {
         private readonly Action onDie;
 
-        public DieState(
-            Action onDie)
+        public DieState(Action onDie)
         {
             this.onDie = onDie;
         }

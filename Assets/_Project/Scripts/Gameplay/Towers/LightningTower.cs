@@ -8,17 +8,12 @@ namespace KingdomLastStand.Gameplay.Towers
     public class LightningTower : BaseTower
     {
         private const int ChainCount = 3;
-
         private const float DamageFalloff = 0.8f;
 
         protected override void FindTarget()
         {
             Enemy enemy = FindTargetEnemy();
-
-            currentTarget =
-                enemy != null
-                ? enemy.transform
-                : null;
+            currentTarget = enemy != null ? enemy.transform : null;
         }
 
         protected override void Attack()
@@ -28,8 +23,7 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
-            Enemy primaryEnemy =
-                currentTarget.GetComponent<Enemy>();
+            Enemy primaryEnemy = currentTarget.GetComponent<Enemy>();
 
             if (primaryEnemy == null)
             {
@@ -39,32 +33,32 @@ namespace KingdomLastStand.Gameplay.Towers
             ExecuteChain(primaryEnemy);
         }
 
-        private void ExecuteChain(
-            Enemy primaryEnemy)
+        private void ExecuteChain(Enemy primaryEnemy)
         {
-            Enemy[] targets =
-                EnemyManager.Instance.Enemies
-                    .OrderBy(enemy =>
-                        UnityEngine.Vector2.Distance(
-                            primaryEnemy.transform.position,
-                            enemy.transform.position))
-                    .Take(ChainCount)
-                    .ToArray();
+            if (primaryEnemy == null)
+            {
+                return;
+            }
+
+            EnemyManager enemyManager = EnemyManager.Instance;
+
+            if (enemyManager == null)
+            {
+                return;
+            }
+
+            Enemy[] targets = enemyManager.Enemies
+                .Where(enemy => enemy != null && enemy.Health != null)
+                .OrderBy(enemy => UnityEngine.Vector2.Distance(primaryEnemy.transform.position, enemy.transform.position))
+                .Take(ChainCount).ToArray();
 
             float currentDamage = Damage;
 
             foreach (Enemy enemy in targets)
             {
-                enemy.Health.TakeDamage(
-                    currentDamage);
-
-                enemy.BuffController.AddBuff(
-                    new ShockBuff(
-                        enemy.Movement,
-                        BuffDuration));
-
-                currentDamage *=
-                    DamageFalloff;
+                enemy.Health.TakeDamage(currentDamage);
+                enemy.BuffController.AddBuff(new ShockBuff(enemy.Movement, BuffDuration));
+                currentDamage *= DamageFalloff;
             }
         }
     }

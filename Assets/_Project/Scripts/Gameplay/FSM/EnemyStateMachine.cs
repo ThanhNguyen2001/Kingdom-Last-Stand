@@ -4,14 +4,11 @@ namespace KingdomLastStand.Gameplay.FSM
     {
         private IEnemyState currentState;
 
-        public void ChangeState(
-            IEnemyState newState)
+        public void ChangeState(IEnemyState newState)
         {
             currentState?.Exit();
-
             currentState = newState;
-
-            currentState?.Enter();
+            currentState.Enter();
         }
 
         public void Update()

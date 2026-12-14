@@ -3,15 +3,12 @@ using KingdomLastStand.Gameplay.Towers;
 
 namespace KingdomLastStand.Towers.Strategies
 {
-    public class LowestHpTargetStrategy
-        : ITargetStrategy
+    public class LowestHpTargetStrategy : ITargetStrategy
     {
         public Enemy SelectTarget(Enemy[] enemies, BaseTower tower)
         {
             Enemy result = null;
-
-            float lowestHp =
-                float.MaxValue;
+            float lowestHp = float.MaxValue;
 
             foreach (Enemy enemy in enemies)
             {
@@ -20,8 +17,7 @@ namespace KingdomLastStand.Towers.Strategies
                     continue;
                 }
 
-                float hp =
-                    enemy.Health.CurrentHealth;
+                float hp = enemy.Health.CurrentHealth;
 
                 if (hp < lowestHp)
                 {

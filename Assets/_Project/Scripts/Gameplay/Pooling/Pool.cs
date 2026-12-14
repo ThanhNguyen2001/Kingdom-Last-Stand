@@ -6,19 +6,16 @@ namespace KingdomLastStand.Gameplay.Pooling
     public class Pool<T> where T : Component
     {
         private readonly Queue<T> objects = new();
-
+        private readonly HashSet<T> activeObjects = new();
         private readonly T prefab;
         private readonly Transform parent;
 
-        public Pool(
-            T prefab,
-            int size,
-            Transform parent)
+        public Pool(T prefab, int size, Transform parent)
         {
             this.prefab = prefab;
             this.parent = parent;
 
-            for (int i = 0; i < size; i++)
+            for (int i = 0; i < Mathf.Max(0, size); i++)
             {
                 Create();
             }
@@ -26,19 +23,10 @@ namespace KingdomLastStand.Gameplay.Pooling
 
         private T Create()
         {
-            T instance =
-                Object.Instantiate(
-                    prefab,
-                    parent);
-
-            PoolManager.Instance.RegisterInstance(
-    instance,
-    this);
-
+            T instance = Object.Instantiate(prefab, parent);
+            PoolManager.Instance.RegisterInstance(instance, this);
             instance.gameObject.SetActive(false);
-
             objects.Enqueue(instance);
-
             return instance;
         }
 
@@ -51,6 +39,13 @@ namespace KingdomLastStand.Gameplay.Pooling
 
             T instance = objects.Dequeue();
 
+            if (activeObjects.Contains(instance))
+            {
+                Debug.LogWarning($"Attempted to spawn an already active pooled object: {instance.name}");
+                return Get();
+            }
+
+            activeObjects.Add(instance);
             instance.gameObject.SetActive(true);
 
             if (instance is IPoolable poolable)
@@ -63,6 +58,14 @@ namespace KingdomLastStand.Gameplay.Pooling
 
         public void Release(T instance)
         {
+            if (!activeObjects.Contains(instance))
+            {
+                Debug.LogWarning($"Attempted to release an inactive pooled object: {instance.name}");
+                return;
+            }
+
+            activeObjects.Remove(instance);
+
             if (instance is IPoolable poolable)
             {
                 poolable.OnDespawn();
@@ -70,7 +73,10 @@ namespace KingdomLastStand.Gameplay.Pooling
 
             instance.gameObject.SetActive(false);
 
-            objects.Enqueue(instance);
+            if (!objects.Contains(instance))
+            {
+                objects.Enqueue(instance);
+            }
         }
     }
 }

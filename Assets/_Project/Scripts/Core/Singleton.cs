@@ -18,5 +18,13 @@ namespace KingdomLastStand.Core
 
             DontDestroyOnLoad(gameObject);
         }
+
+        protected virtual void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
     }
 }

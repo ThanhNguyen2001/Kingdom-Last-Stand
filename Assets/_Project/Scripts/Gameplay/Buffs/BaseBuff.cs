@@ -10,8 +10,9 @@ namespace KingdomLastStand.Gameplay.Buffs
             get;
         }
 
-        public bool IsFinished =>
-            remainingTime <= 0f;
+        public bool IsFinished => remainingTime <= 0f;
+
+        public virtual float SpeedMultiplier => 1f;
 
         protected BaseBuff(float duration)
         {

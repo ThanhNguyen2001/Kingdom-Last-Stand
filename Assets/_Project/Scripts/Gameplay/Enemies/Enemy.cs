@@ -19,17 +19,16 @@ namespace KingdomLastStand.Gameplay.Enemies
         private EnemyManager enemyManager;
         private BuffController buffController;
         private EnemyStateMachine stateMachine;
-        
+        private bool isDead;
+        private bool isReleased;
 
         public EnemyData Data => enemyData;
         public int CurrentWaypointIndex => movement.CurrentWaypointIndex;
         public Health Health => health;
 
-        public BuffController BuffController =>
-    buffController;
+        public BuffController BuffController => buffController;
 
-        public EnemyMovement Movement =>
-            movement;
+        public EnemyMovement Movement => movement;
 
         private void Awake()
         {
@@ -38,18 +37,21 @@ namespace KingdomLastStand.Gameplay.Enemies
                 health = GetComponent<Health>();
             }
 
-            health.OnDeath += HandleDeath;
-
             movement = GetComponent<EnemyMovement>();
-            buffController =
-    GetComponent<BuffController>();
+            buffController = GetComponent<BuffController>();
+            enemyManager = EnemyManager.Instance;
 
-            movement.ReachedDestination += HandleReachCastle;
+            if (health != null)
+            {
+                health.OnDeath += HandleDeath;
+            }
 
-            enemyManager = FindFirstObjectByType<EnemyManager>();
+            if (movement != null)
+            {
+                movement.ReachedDestination += HandleReachCastle;
+            }
 
-            stateMachine =
-    new EnemyStateMachine();
+            stateMachine = new EnemyStateMachine();
         }
 
         private void OnDestroy()
@@ -67,26 +69,50 @@ namespace KingdomLastStand.Gameplay.Enemies
 
         private void Start()
         {
-            health.SetMaxHealth(enemyData.MaxHealth);
+            if (enemyData == null)
+            {
+                Debug.LogError($"EnemyData is missing on {name}", this);
+                return;
+            }
+
+            if (health != null)
+            {
+                health.SetMaxHealth(enemyData.MaxHealth);
+            }
+
+            if (movement != null)
+            {
+                movement.SetMoveSpeed(enemyData.MoveSpeed);
+            }
+        }
+
+        private void Update()
+        {
+            stateMachine?.Update();
         }
 
         private void HandleDeath()
         {
+            if (isDead || enemyData == null) return;
+            isDead = true;
+
             EconomyManager economy = FindFirstObjectByType<EconomyManager>();
 
             if (economy != null)
             {
-                economy.AddGold(
-                    enemyData.GoldReward);
+                economy.AddGold(enemyData.GoldReward);
             }
 
-            stateMachine.ChangeState(
-    new DieState(
-        RemoveEnemy));
+            stateMachine?.ChangeState(new DieState(RemoveEnemy));
         }
 
         private void HandleReachCastle()
         {
+            if (isReleased || isDead)
+            {
+                return;
+            }
+
             Castle castle = FindFirstObjectByType<Castle>();
 
             if (castle != null)
@@ -99,24 +125,35 @@ namespace KingdomLastStand.Gameplay.Enemies
 
         private void RemoveEnemy()
         {
-            GameEvents.OnEnemyRemoved?.Invoke();
+            if (isReleased) return;
+            isReleased = true;
 
-            PoolManager.Instance.Release(enemyData.Prefab, this);
+            GameEvents.OnEnemyRemoved?.Invoke();
+            PoolManager.Instance?.Release(this);
         }
 
         public void OnSpawn()
         {
             enemyManager ??= EnemyManager.Instance;
+            enemyManager?.Register(this);
 
-            enemyManager.Register(this);
+            if (health != null)
+            {
+                health.ResetHealth();
+            }
 
-            health.ResetHealth();
+            if (movement != null)
+            {
+                movement.ResetMovement();
+            }
 
-            movement.ResetMovement();
+            if (stateMachine != null && movement != null)
+            {
+                stateMachine.ChangeState(new MoveState(movement));
+            }
 
-            stateMachine.ChangeState(
-    new MoveState(
-        movement));
+            isDead = false;
+            isReleased = false;
         }
 
         public void OnDespawn()

@@ -21,18 +21,25 @@ namespace KingdomLastStand.Gameplay.Managers
         private void OnEnable()
         {
             GameEvents.OnLevelWin += HandleLevelWin;
+            GameEvents.OnGameOver += HandleGameOver;
         }
 
         private void OnDisable()
         {
             GameEvents.OnLevelWin -= HandleLevelWin;
+            GameEvents.OnGameOver -= HandleGameOver;
         }
 
         private void HandleLevelWin()
         {
             ChangeState(GameState.Victory);
-
             Debug.Log("VICTORY");
+        }
+
+        private void HandleGameOver()
+        {
+            ChangeState(GameState.Defeat);
+            Debug.Log("GAME OVER");
         }
     }
 }

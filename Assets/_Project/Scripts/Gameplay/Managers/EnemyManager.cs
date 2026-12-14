@@ -8,7 +8,6 @@ namespace KingdomLastStand.Gameplay.Managers
     public class EnemyManager : Singleton<EnemyManager>
     {
         private readonly List<Enemy> enemies = new();
-
         public IReadOnlyList<Enemy> Enemies => enemies;
 
         public void Register(Enemy enemy)

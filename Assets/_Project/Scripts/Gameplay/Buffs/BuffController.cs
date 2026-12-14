@@ -1,3 +1,4 @@
+using KingdomLastStand.Gameplay.Enemies;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,34 +15,32 @@ namespace KingdomLastStand.Gameplay.Buffs
 
         public void AddBuff(IBuff buff)
         {
-            for (int i = activeBuffs.Count - 1;
-     i >= 0;
-     i--)
+            if (buff == null)
             {
-                if (activeBuffs[i].Type !=
-                    buff.Type)
+                return;
+            }
+
+            for (int i = activeBuffs.Count - 1; i >= 0; i--)
+            {
+                if (activeBuffs[i].Type != buff.Type)
                 {
                     continue;
                 }
 
                 activeBuffs[i].Remove();
-
                 activeBuffs.RemoveAt(i);
             }
 
             buff.Apply();
-
             activeBuffs.Add(buff);
+            RecalculateMovementSpeed();
         }
 
         private void Update()
         {
-            for (int i = activeBuffs.Count - 1;
-                 i >= 0;
-                 i--)
+            for (int i = activeBuffs.Count - 1; i >= 0; i--)
             {
                 IBuff buff = activeBuffs[i];
-
                 buff.Tick(Time.deltaTime);
 
                 if (!buff.IsFinished)
@@ -50,9 +49,10 @@ namespace KingdomLastStand.Gameplay.Buffs
                 }
 
                 buff.Remove();
-
                 activeBuffs.RemoveAt(i);
             }
+
+            RecalculateMovementSpeed();
         }
 
         public void ClearBuffs()
@@ -63,20 +63,31 @@ namespace KingdomLastStand.Gameplay.Buffs
             }
 
             activeBuffs.Clear();
+
+            EnemyMovement movement = GetComponent<EnemyMovement>();
+            movement?.SetSpeedMultiplier(1f);
         }
 
-        public bool HasBuff(
-    BuffType type)
+        private void RecalculateMovementSpeed()
         {
+            EnemyMovement movement = GetComponent<EnemyMovement>();
+
+            if (movement == null)
+            {
+                return;
+            }
+
+            float speedMultiplier = 1f;
+
             foreach (IBuff buff in activeBuffs)
             {
-                if (buff.Type == type)
+                if (buff.SpeedMultiplier < speedMultiplier)
                 {
-                    return true;
+                    speedMultiplier = buff.SpeedMultiplier;
                 }
             }
 
-            return false;
+            movement.SetSpeedMultiplier(speedMultiplier);
         }
     }
 }

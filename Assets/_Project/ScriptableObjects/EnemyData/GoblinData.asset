@@ -16,3 +16,4 @@ MonoBehaviour:
   MaxHealth: 100
   MoveSpeed: 3
   GoldReward: 5
+  PoolSize: 1

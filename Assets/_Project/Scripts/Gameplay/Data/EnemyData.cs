@@ -3,9 +3,7 @@ using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Data
 {
-    [CreateAssetMenu(
-        fileName = "EnemyData",
-        menuName = "Kingdom Last Stand/Enemy Data")]
+    [CreateAssetMenu(fileName = "EnemyData", menuName = "KingdomLastStand/EnemyData")]
     public class EnemyData : ScriptableObject
     {
 

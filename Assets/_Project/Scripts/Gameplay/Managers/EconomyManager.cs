@@ -7,16 +7,13 @@ namespace KingdomLastStand.Gameplay.Managers
     {
         [SerializeField]
         private int startingGold = 100;
-
         [SerializeField]
         private int currentGold;
-
         public int CurrentGold => currentGold;
 
         private void Awake()
         {
             currentGold = startingGold;
-
             GameEvents.OnGoldChanged?.Invoke(currentGold);
         }
 
@@ -28,9 +25,7 @@ namespace KingdomLastStand.Gameplay.Managers
         public void AddGold(int amount)
         {
             currentGold += amount;
-
             Debug.Log($"Gold +{amount} => {currentGold}");
-
             GameEvents.OnGoldChanged?.Invoke(currentGold);
         }
 
@@ -42,11 +37,8 @@ namespace KingdomLastStand.Gameplay.Managers
             }
 
             currentGold -= amount;
-
             Debug.Log($"Gold -{amount} => {currentGold}");
-
             GameEvents.OnGoldChanged?.Invoke(currentGold);
-
             return true;
         }
     }

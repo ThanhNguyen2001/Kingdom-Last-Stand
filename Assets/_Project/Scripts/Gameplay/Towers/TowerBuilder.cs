@@ -18,20 +18,15 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
-            Vector2 mousePosition =
-                mainCamera.ScreenToWorldPoint(
-                    Input.mousePosition);
-
-            Collider2D hit =
-                Physics2D.OverlapPoint(mousePosition);
+            Vector2 mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            Collider2D hit = Physics2D.OverlapPoint(mousePosition);
 
             if (hit == null)
             {
                 return;
             }
 
-            TowerSlot slot =
-                hit.GetComponent<TowerSlot>();
+            TowerSlot slot = hit.GetComponent<TowerSlot>();
 
             if (slot != null)
             {

@@ -14,30 +14,52 @@ namespace KingdomLastStand.Gameplay.Towers
 
         private void Start()
         {
-            if (!poolCreated)
+            if (poolCreated)
             {
-                Transform runtimeProjectiles =
-                    GameObject.Find("Runtime/Projectiles")
-                        .transform;
-
-                PoolManager.Instance.CreatePool(
-                    arrowPrefab,
-                    50,
-                    runtimeProjectiles);
-
-                poolCreated = true;
+                return;
             }
+
+            if (arrowPrefab == null)
+            {
+                Debug.LogError($"Arrow prefab is missing on {name}", this);
+                return;
+            }
+
+            Transform runtimeProjectiles = FindOrCreateProjectileRoot();
+
+            if (runtimeProjectiles == null)
+            {
+                return;
+            }
+
+            PoolManager.Instance?.CreatePool(arrowPrefab, 50, runtimeProjectiles);
+            poolCreated = true;
+        }
+
+        private Transform FindOrCreateProjectileRoot()
+        {
+            GameObject runtime = GameObject.Find("Runtime");
+
+            if (runtime == null)
+            {
+                runtime = new GameObject("Runtime");
+            }
+
+            Transform root = runtime.transform.Find("Projectiles");
+
+            if (root == null)
+            {
+                root = new GameObject("Projectiles").transform;
+                root.SetParent(runtime.transform);
+            }
+
+            return root;
         }
 
         protected override void FindTarget()
         {
-            Enemy enemy =
-                FindTargetEnemy();
-
-            currentTarget =
-                enemy != null
-                ? enemy.transform
-                : null;
+            Enemy enemy = FindTargetEnemy();
+            currentTarget = enemy != null ? enemy.transform : null;
         }
 
         protected override void Attack()
@@ -47,12 +69,17 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
-            ArrowProjectile arrow = PoolManager.Instance.Get(arrowPrefab);
-            arrow.transform.position = transform.position;
+            ArrowProjectile arrow = PoolManager.Instance != null
+                ? PoolManager.Instance.Get(arrowPrefab)
+                : null;
 
-            arrow.Initialize(
-                currentTarget,
-                Damage);
+            if (arrow == null)
+            {
+                return;
+            }
+
+            arrow.transform.position = transform.position;
+            arrow.Initialize(currentTarget, Damage);
         }
 
     }

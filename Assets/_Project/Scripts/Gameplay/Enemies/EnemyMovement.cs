@@ -10,7 +10,6 @@ namespace KingdomLastStand.Gameplay.Enemies
         private float speedMultiplier = 1f;
         public event Action ReachedDestination;
         private bool hasReachedDestination;
-
         private PathManager pathManager;
         private int currentWaypointIndex;
         public int CurrentWaypointIndex => currentWaypointIndex;
@@ -18,18 +17,13 @@ namespace KingdomLastStand.Gameplay.Enemies
         public void Initialize(PathManager path)
         {
             pathManager = path;
-
             ResetMovement();
-
-            transform.position =
-                pathManager.GetWaypoint(0).position;
+            transform.position = pathManager.GetWaypoint(0).position;
         }
 
         private void Update()
         {
-            if (pathManager == null)
-                return;
-
+            if (pathManager == null) return;
             Move();
         }
 
@@ -40,24 +34,17 @@ namespace KingdomLastStand.Gameplay.Enemies
                 if (!hasReachedDestination)
                 {
                     hasReachedDestination = true;
-
                     ReachedDestination?.Invoke();
                 }
 
                 return;
             }   
 
-            Transform targetWaypoint =
-                pathManager.GetWaypoint(currentWaypointIndex);
+            Transform targetWaypoint = pathManager.GetWaypoint(currentWaypointIndex);
+            transform.position = Vector3.MoveTowards(transform.position, 
+                targetWaypoint.position, moveSpeed * speedMultiplier * Time.deltaTime);
 
-            transform.position = Vector3.MoveTowards(
-                transform.position,
-                targetWaypoint.position,
-                moveSpeed * speedMultiplier * Time.deltaTime);
-
-            if (Vector3.Distance(
-                    transform.position,
-                    targetWaypoint.position) < 0.05f)
+            if (Vector3.Distance(transform.position, targetWaypoint.position) < 0.05f)
             {
                 currentWaypointIndex++;
             }
@@ -70,10 +57,14 @@ namespace KingdomLastStand.Gameplay.Enemies
             speedMultiplier = 1f;
         }
 
-        public void SetSpeedMultiplier(
-    float multiplier)
+        public void SetSpeedMultiplier(float multiplier)
         {
             speedMultiplier = multiplier;
+        }
+
+        public void SetMoveSpeed(float speed)
+        {
+            moveSpeed = Mathf.Max(0f, speed);
         }
     }
 }
