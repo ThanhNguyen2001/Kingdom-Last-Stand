@@ -27,5 +27,15 @@ namespace KingdomLastStand.Gameplay.Data
 
         [Header("Pooling")]
         public int PoolSize = 30;
+
+        private void OnValidate()
+        {
+            MaxHealth = Mathf.Max(1f, MaxHealth);
+            MoveSpeed = Mathf.Max(0f, MoveSpeed);
+            CastleDamage = Mathf.Max(0f, CastleDamage);
+            CastleAttackInterval = Mathf.Max(0.05f, CastleAttackInterval);
+            GoldReward = Mathf.Max(0, GoldReward);
+            PoolSize = Mathf.Max(1, PoolSize);
+        }
     }
 }

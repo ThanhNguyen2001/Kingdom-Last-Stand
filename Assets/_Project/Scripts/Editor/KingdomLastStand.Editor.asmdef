@@ -1,3 +1,19 @@
 {
-	"name": "KingdomLastStand.Editor"
+    "name": "KingdomLastStand.Editor",
+    "rootNamespace": "KingdomLastStand.Editor",
+    "references": [
+        "GUID:c714eeac5acf00e47aadd73d448f740d",
+        "GUID:c9b858a5005ce394cb7ca4fbf1e06406"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
