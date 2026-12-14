@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efffa0d7c3e928c46a1ae04751f45992, type: 3}
+  m_Name: TankData
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Data.EnemyData
+  Prefab: {fileID: 8657283473661563279, guid: a92ab582eb5b6fe45a558469c6ee7904, type: 3}
+  EnemyType: 2
+  IsFlying: 0
+  IsBoss: 0
+  MaxHealth: 450
+  MoveSpeed: 1.2
+  CastleDamage: 8
+  CastleAttackInterval: 1
+  GoldReward: 25
+  PoolSize: 8

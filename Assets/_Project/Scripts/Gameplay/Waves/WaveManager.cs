@@ -121,6 +121,7 @@ namespace KingdomLastStand.Gameplay.Waves
                 return false;
             }
 
+            enemy.Configure(data);
             enemy.transform.position = spawnPoint != null ? spawnPoint.position : transform.position;
 
             if (pathManager == null)

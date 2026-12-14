@@ -94,6 +94,29 @@ namespace KingdomLastStand.Gameplay.Enemies
             }
         }
 
+        public void Configure(EnemyData data)
+        {
+            if (data == null)
+            {
+                Debug.LogError($"Cannot configure {name} with null EnemyData.", this);
+                return;
+            }
+
+            enemyData = data;
+            InitializeFromData();
+
+            if (health != null)
+            {
+                health.ResetHealth();
+            }
+
+            if (movement != null)
+            {
+                movement.ResetMovement();
+                movement.SetMoveSpeed(enemyData.MoveSpeed);
+            }
+        }
+
         private void HandleDeath()
         {
             if (isDead || enemyData == null)
@@ -122,12 +145,21 @@ namespace KingdomLastStand.Gameplay.Enemies
 
             Castle castle = FindFirstObjectByType<Castle>();
 
-            if (castle != null)
+            if (castle == null)
             {
-                castle.TakeDamage(castleDamage);
+                RemoveEnemy();
+                return;
             }
 
-            RemoveEnemy();
+            float damage = enemyData != null ? enemyData.CastleDamage : castleDamage;
+            float interval = enemyData != null ? enemyData.CastleAttackInterval : 1f;
+
+            stateMachine?.ChangeState(new AttackState(
+                castle,
+                damage,
+                interval,
+                false,
+                RemoveEnemy));
         }
 
         private void RemoveEnemy()

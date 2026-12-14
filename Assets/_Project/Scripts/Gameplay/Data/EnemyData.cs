@@ -6,13 +6,21 @@ namespace KingdomLastStand.Gameplay.Data
     [CreateAssetMenu(fileName = "EnemyData", menuName = "KingdomLastStand/EnemyData")]
     public class EnemyData : ScriptableObject
     {
-
         [Header("Prefab")]
         public Enemy Prefab;
+
+        [Header("Identity")]
+        public EnemyType EnemyType = EnemyType.Goblin;
+        public bool IsFlying;
+        public bool IsBoss;
 
         [Header("Stats")]
         public float MaxHealth = 100f;
         public float MoveSpeed = 2f;
+        public float CastleDamage = 1f;
+
+        [Header("Boss or Special Attack")]
+        public float CastleAttackInterval = 1f;
 
         [Header("Reward")]
         public int GoldReward = 10;
