@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c797c396bc2199842be2f74859debb43, type: 3}
   m_Name: Wave_0
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Data.WaveData
-  enemyData: {fileID: 0}
+  enemyData: {fileID: 11400000, guid: e1abb792fb7c0604db9a98189108e9f7, type: 2}
   enemyCount: 5
   spawnInterval: 1
