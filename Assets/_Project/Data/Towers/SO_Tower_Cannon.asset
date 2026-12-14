@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ae620d9e73a1a4da27a7d8494ab748, type: 3}
+  m_Name: SO_Tower_Cannon
+  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Data.TowerDataSO
+  towerID: Tower_Cannon
+  towerName: Cannon Tower
+  icon: {fileID: 0}
+  buildCost: 80
+  baseDamage: 35
+  baseFireRate: 0.6
+  baseRange: 4.5
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  projectilePoolTag: Bullet_Cannon
+  applyBuff: {fileID: 0}

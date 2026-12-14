@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a88e22bf675ce10489c1c2d992fe46ad, type: 3}
+  m_Name: SO_Enemy_Boss
+  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Data.EnemyDataSO
+  enemyID: Enemy_Boss
+  poolTag: Enemy_Boss
+  maxHP: 2000
+  moveSpeed: 1
+  armor: 25
+  goldReward: 150
+  castleDamage: 20
+  isFlying: 0
