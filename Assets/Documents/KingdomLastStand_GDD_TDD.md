@@ -1,6 +1,6 @@
 ﻿# TECHNICAL & GAME DESIGN DOCUMENT: KINGDOM LAST STAND
-**Thể loại:** Tower Defense (2D/3D Top-Down)
-**Engine:** Unity (C#)
+**Thể loại:** Tower Defense (2D Top-Down)
+**Engine:** Unity 6.3 LTS (C#)
 **Mục đích tài liệu:** Đóng vai trò là "Hợp đồng kỹ thuật" (Single Source of Truth) giúp đội ngũ Code (GitHub Copilot) và đội ngũ Editor/Level Design (Microsoft Copilot) làm việc độc lập mà vẫn khớp nối 100%.
 
 ---
