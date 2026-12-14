@@ -103,6 +103,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eea045b32e7db2647a2d37cb753cd75c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Projectiles.ArrowProjectile
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Projectiles.ArrowProjectile
   prefabReference: {fileID: 7069929171422192230}
   speed: 10

@@ -23,11 +23,9 @@ namespace KingdomLastStand.Gameplay.Enemies
         private bool isReleased;
 
         public EnemyData Data => enemyData;
-        public int CurrentWaypointIndex => movement.CurrentWaypointIndex;
+        public int CurrentWaypointIndex => movement != null ? movement.CurrentWaypointIndex : 0;
         public Health Health => health;
-
         public BuffController BuffController => buffController;
-
         public EnemyMovement Movement => movement;
 
         private void Awake()
@@ -69,6 +67,16 @@ namespace KingdomLastStand.Gameplay.Enemies
 
         private void Start()
         {
+            InitializeFromData();
+        }
+
+        private void Update()
+        {
+            stateMachine?.Update();
+        }
+
+        private void InitializeFromData()
+        {
             if (enemyData == null)
             {
                 Debug.LogError($"EnemyData is missing on {name}", this);
@@ -86,14 +94,13 @@ namespace KingdomLastStand.Gameplay.Enemies
             }
         }
 
-        private void Update()
-        {
-            stateMachine?.Update();
-        }
-
         private void HandleDeath()
         {
-            if (isDead || enemyData == null) return;
+            if (isDead || enemyData == null)
+            {
+                return;
+            }
+
             isDead = true;
 
             EconomyManager economy = FindFirstObjectByType<EconomyManager>();
@@ -125,9 +132,12 @@ namespace KingdomLastStand.Gameplay.Enemies
 
         private void RemoveEnemy()
         {
-            if (isReleased) return;
-            isReleased = true;
+            if (isReleased)
+            {
+                return;
+            }
 
+            isReleased = true;
             GameEvents.OnEnemyRemoved?.Invoke();
             PoolManager.Instance?.Release(this);
         }
@@ -136,6 +146,11 @@ namespace KingdomLastStand.Gameplay.Enemies
         {
             enemyManager ??= EnemyManager.Instance;
             enemyManager?.Register(this);
+
+            isDead = false;
+            isReleased = false;
+
+            InitializeFromData();
 
             if (health != null)
             {
@@ -151,9 +166,6 @@ namespace KingdomLastStand.Gameplay.Enemies
             {
                 stateMachine.ChangeState(new MoveState(movement));
             }
-
-            isDead = false;
-            isReleased = false;
         }
 
         public void OnDespawn()

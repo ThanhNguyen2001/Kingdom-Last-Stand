@@ -9,12 +9,14 @@ namespace KingdomLastStand.Gameplay.Waves
 
         public Transform GetWaypoint(int index)
         {
-            if (index < 0 || index >= waypoints.Length)
+            if (waypoints == null || index < 0 || index >= waypoints.Length)
+            {
                 return null;
+            }
 
             return waypoints[index];
         }
 
-        public int WaypointCount => waypoints.Length;
+        public int WaypointCount => waypoints != null ? waypoints.Length : 0;
     }
 }

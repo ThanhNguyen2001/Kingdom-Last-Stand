@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c8803e6b19e12994fb5befbe7402eb81, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Towers.TowerBuilder
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Towers.TowerBuilder
 --- !u!1 &18276158
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,7 +206,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6092ec0d2fd229448afa89f2065ccc4c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Managers.EconomyManager
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Managers.EconomyManager
   startingGold: 300
   currentGold: 0
 --- !u!1 &35691282
@@ -270,7 +270,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00f76b7c9adf53e40b997f404c8e2d8d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Towers.TowerSlot
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Towers.TowerSlot
   currentTower: {fileID: 0}
   towerPrefab: {fileID: 8985736292532197710, guid: 856e0906d1b9a444ab9c6f6271da2f4a, type: 3}
 --- !u!212 &167010126
@@ -979,7 +979,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1e7a5d44214208446ba9e0ab215a298d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Waves.WaveManager
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Waves.WaveManager
   waves:
   - {fileID: 11400000, guid: 255563559a157f2439e6b958df9d9b30, type: 2}
   - {fileID: 11400000, guid: 288db0e4b1f25dc409f334bd5bda70a4, type: 2}
@@ -1112,7 +1112,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00f76b7c9adf53e40b997f404c8e2d8d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Towers.TowerSlot
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Towers.TowerSlot
   currentTower: {fileID: 0}
   towerPrefab: {fileID: 4614011798180452088, guid: d75b1d071fb435a4babac319f141d226, type: 3}
 --- !u!61 &808972022
@@ -1422,7 +1422,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 12f35d54dc07ea54fbc65cafa1fede72, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Managers.EnemyManager
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Managers.EnemyManager
 --- !u!1 &1339682057
 GameObject:
   m_ObjectHideFlags: 0
@@ -1497,7 +1497,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85a04232afbf3614da7eb856f8679a2b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Waves.PathManager
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Waves.PathManager
   waypoints:
   - {fileID: 2041000686}
   - {fileID: 395293533}
@@ -1550,7 +1550,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b632eca0126c2d0498bfb260fbd8bdcf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Castles.Castle
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Castles.Castle
 --- !u!114 &1640692421
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1686,7 +1686,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00f76b7c9adf53e40b997f404c8e2d8d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Towers.TowerSlot
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Towers.TowerSlot
   currentTower: {fileID: 0}
   towerPrefab: {fileID: 104696193429501719, guid: 30dd668d4eff27b42b9e949d3184a24a, type: 3}
 --- !u!61 &1691175133

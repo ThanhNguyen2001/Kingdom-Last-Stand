@@ -41,6 +41,13 @@ namespace KingdomLastStand.Gameplay.Buffs
             for (int i = activeBuffs.Count - 1; i >= 0; i--)
             {
                 IBuff buff = activeBuffs[i];
+
+                if (buff == null)
+                {
+                    activeBuffs.RemoveAt(i);
+                    continue;
+                }
+
                 buff.Tick(Time.deltaTime);
 
                 if (!buff.IsFinished)
@@ -59,7 +66,7 @@ namespace KingdomLastStand.Gameplay.Buffs
         {
             foreach (IBuff buff in activeBuffs)
             {
-                buff.Remove();
+                buff?.Remove();
             }
 
             activeBuffs.Clear();
@@ -81,9 +88,9 @@ namespace KingdomLastStand.Gameplay.Buffs
 
             foreach (IBuff buff in activeBuffs)
             {
-                if (buff.SpeedMultiplier < speedMultiplier)
+                if (buff != null && buff.SpeedMultiplier < speedMultiplier)
                 {
-                    speedMultiplier = buff.SpeedMultiplier;
+                    speedMultiplier = Mathf.Clamp01(buff.SpeedMultiplier);
                 }
             }
 

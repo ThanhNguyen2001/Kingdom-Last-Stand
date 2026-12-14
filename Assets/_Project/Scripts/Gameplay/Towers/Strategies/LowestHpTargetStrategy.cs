@@ -12,6 +12,11 @@ namespace KingdomLastStand.Towers.Strategies
 
             foreach (Enemy enemy in enemies)
             {
+                if (enemy == null || enemy.Health == null || !enemy.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
                 if (!tower.IsInRange(enemy))
                 {
                     continue;

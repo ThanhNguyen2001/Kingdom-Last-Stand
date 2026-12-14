@@ -7,12 +7,21 @@ namespace KingdomLastStand.Gameplay.Pooling
     public class PoolManager : Singleton<PoolManager>
     {
         private readonly Dictionary<GameObject, object> pools = new();
-
         private readonly Dictionary<Component, object> instancePools = new();
 
         public void CreatePool<T>(T prefab, int size, Transform parent) where T : Component
         {
-            if (pools.ContainsKey(prefab.gameObject)) return;
+            if (prefab == null)
+            {
+                Debug.LogError("Cannot create a pool from a null prefab.");
+                return;
+            }
+
+            if (pools.ContainsKey(prefab.gameObject))
+            {
+                return;
+            }
+
             pools.Add(prefab.gameObject, new Pool<T>(prefab, size, parent));
         }
 
@@ -30,7 +39,13 @@ namespace KingdomLastStand.Gameplay.Pooling
                 return null;
             }
 
-            return ((Pool<T>)pool).Get();
+            if (pool is Pool<T> typedPool)
+            {
+                return typedPool.Get();
+            }
+
+            Debug.LogError($"Pool type mismatch for prefab {prefab.name}");
+            return null;
         }
 
         public void Release<T>(T prefab, T instance) where T : Component
@@ -46,23 +61,39 @@ namespace KingdomLastStand.Gameplay.Pooling
                 return;
             }
 
-            ((Pool<T>)pool).Release(instance);
+            if (pool is Pool<T> typedPool)
+            {
+                typedPool.Release(instance);
+            }
         }
 
         public void RegisterInstance<T>(T instance, Pool<T> pool) where T : Component
         {
+            if (instance == null)
+            {
+                return;
+            }
+
             instancePools[instance] = pool;
         }
 
         public void Release<T>(T instance) where T : Component
         {
+            if (instance == null)
+            {
+                return;
+            }
+
             if (!instancePools.TryGetValue(instance, out object pool))
             {
                 Debug.LogError($"Pool not found for {instance.name}");
                 return;
             }
 
-            ((Pool<T>) pool).Release(instance);
+            if (pool is Pool<T> typedPool)
+            {
+                typedPool.Release(instance);
+            }
         }
     }
 }

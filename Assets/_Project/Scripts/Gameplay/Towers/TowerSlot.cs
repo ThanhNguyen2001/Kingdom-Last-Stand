@@ -6,20 +6,25 @@ namespace KingdomLastStand.Gameplay.Towers
     [RequireComponent(typeof(BoxCollider2D))]
     public class TowerSlot : MonoBehaviour
     {
-        [SerializeField]
-        private BaseTower currentTower;
-        [SerializeField]
-        private BaseTower towerPrefab;
+        [SerializeField] private BaseTower currentTower;
+        [SerializeField] private BaseTower towerPrefab;
+
         public bool IsOccupied => currentTower != null;
 
-        public void PlaceTower(BaseTower towerPrefab)
+        public void PlaceTower(BaseTower prefab)
         {
             if (IsOccupied)
             {
                 return;
             }
 
-            currentTower = Instantiate(towerPrefab, transform.position, Quaternion.identity, transform);
+            if (prefab == null)
+            {
+                Debug.LogError($"Cannot place a null tower on {name}", this);
+                return;
+            }
+
+            currentTower = Instantiate(prefab, transform.position, Quaternion.identity, transform);
         }
 
         public void OnClicked()
@@ -40,19 +45,15 @@ namespace KingdomLastStand.Gameplay.Towers
 
             if (economy == null)
             {
+                Debug.LogError($"EconomyManager is missing on the scene while placing tower on {name}", this);
                 return;
             }
 
-            int cost = towerPrefab.TowerData.BuildCost;
+            int cost = Mathf.Max(0, towerPrefab.TowerData.BuildCost);
 
             if (cost > 0 && !economy.SpendGold(cost))
             {
                 Debug.Log("Not Enough Gold");
-                return;
-            }
-
-            if (cost <= 0 && !economy.SpendGold(0))
-            {
                 return;
             }
 
@@ -75,8 +76,9 @@ namespace KingdomLastStand.Gameplay.Towers
 
             int cost = currentTower.GetUpgradeCost();
 
-            if (cost <= 0 || !economy.SpendGold(cost))
+            if (cost > 0 && !economy.SpendGold(cost))
             {
+                Debug.Log("Not Enough Gold");
                 return;
             }
 

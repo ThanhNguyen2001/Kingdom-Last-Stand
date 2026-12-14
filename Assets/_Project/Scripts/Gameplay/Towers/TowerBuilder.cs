@@ -13,7 +13,12 @@ namespace KingdomLastStand.Gameplay.Towers
 
         private void Update()
         {
-            if (!Input.GetMouseButtonDown(0))
+            if (mainCamera == null)
+            {
+                mainCamera = Camera.main;
+            }
+
+            if (mainCamera == null || !Input.GetMouseButtonDown(0))
             {
                 return;
             }

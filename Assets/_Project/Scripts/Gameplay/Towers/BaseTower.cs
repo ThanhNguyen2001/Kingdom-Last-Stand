@@ -9,22 +9,47 @@ namespace KingdomLastStand.Gameplay.Towers
 {
     public abstract class BaseTower : MonoBehaviour
     {
-        [SerializeField]
-        protected TowerData towerData;
-        [SerializeField]
-        protected int currentLevel;
+        [SerializeField] protected TowerData towerData;
+        [SerializeField] protected int currentLevel;
         private float attackTimer;
         protected Transform currentTarget;
         protected EnemyManager enemyManager;
         private ITargetStrategy targetStrategy;
+
         public Transform CurrentTarget => currentTarget;
         public TowerData TowerData => towerData;
-        public float Range => CurrentLevelData.Range;
-        protected float Damage => CurrentLevelData.Damage;
-        protected float BuffDuration => CurrentLevelData.BuffDuration;
-        protected float BuffValue => CurrentLevelData.BuffValue;
-        protected float AttackRate => CurrentLevelData.AttackRate;
-        protected TowerLevelData CurrentLevelData => towerData.Levels[currentLevel];
+        public int CurrentLevel => Mathf.Clamp(currentLevel, 0, MaxLevelIndex);
+        public float Range => CurrentLevelData != null ? CurrentLevelData.Range : 0f;
+        protected float Damage => CurrentLevelData != null ? CurrentLevelData.Damage : 0f;
+        protected float BuffDuration => CurrentLevelData != null ? CurrentLevelData.BuffDuration : 0f;
+        protected float BuffValue => CurrentLevelData != null ? CurrentLevelData.BuffValue : 0f;
+        protected float AttackRate => CurrentLevelData != null ? Mathf.Max(0.01f, CurrentLevelData.AttackRate) : 0.01f;
+        protected TowerLevelData CurrentLevelData
+        {
+            get
+            {
+                if (towerData == null || towerData.Levels == null || towerData.Levels.Count == 0)
+                {
+                    return null;
+                }
+
+                currentLevel = Mathf.Clamp(currentLevel, 0, towerData.Levels.Count - 1);
+                return towerData.Levels[currentLevel];
+            }
+        }
+
+        private int MaxLevelIndex
+        {
+            get
+            {
+                if (towerData == null || towerData.Levels == null)
+                {
+                    return 0;
+                }
+
+                return Mathf.Max(0, towerData.Levels.Count - 1);
+            }
+        }
 
         private void Awake()
         {
@@ -35,6 +60,7 @@ namespace KingdomLastStand.Gameplay.Towers
                 return;
             }
 
+            currentLevel = Mathf.Clamp(currentLevel, 0, towerData.Levels.Count - 1);
             targetStrategy = CreateStrategy();
             enemyManager = FindFirstObjectByType<EnemyManager>();
         }
@@ -46,12 +72,7 @@ namespace KingdomLastStand.Gameplay.Towers
                 enemyManager = EnemyManager.Instance;
             }
 
-            if (enemyManager == null)
-            {
-                return;
-            }
-
-            if (towerData == null || towerData.Levels == null || towerData.Levels.Count == 0)
+            if (enemyManager == null || CurrentLevelData == null)
             {
                 return;
             }
@@ -62,19 +83,25 @@ namespace KingdomLastStand.Gameplay.Towers
 
         protected virtual void FindTarget()
         {
-
         }
-
 
         protected Enemy FindTargetEnemy()
         {
-            return targetStrategy.SelectTarget(enemyManager.Enemies.ToArray(), this);
+            if (targetStrategy == null || enemyManager == null)
+            {
+                return null;
+            }
+
+            return targetStrategy.SelectTarget(enemyManager.Enemies
+                .Where(enemy => enemy != null && enemy.Health != null && enemy.gameObject.activeInHierarchy)
+                .ToArray(), this);
         }
 
         private void HandleAttack()
         {
             if (currentTarget == null)
             {
+                attackTimer = 0f;
                 return;
             }
 
@@ -91,11 +118,16 @@ namespace KingdomLastStand.Gameplay.Towers
 
         public bool IsInRange(Enemy enemy)
         {
-            return Vector2.Distance(transform.position, enemy.transform.position) <= Range;
+            return enemy != null && Vector2.Distance(transform.position, enemy.transform.position) <= Range;
         }
 
         private ITargetStrategy CreateStrategy()
         {
+            if (towerData == null)
+            {
+                return new NearestTargetStrategy();
+            }
+
             return towerData.TargetType switch
             {
                 TowerTargetType.Nearest => new NearestTargetStrategy(),
@@ -122,7 +154,7 @@ namespace KingdomLastStand.Gameplay.Towers
                 return 0;
             }
 
-            return towerData.Levels[currentLevel + 1].UpgradeCost;
+            return Mathf.Max(0, towerData.Levels[currentLevel + 1].UpgradeCost);
         }
 
         public bool Upgrade()

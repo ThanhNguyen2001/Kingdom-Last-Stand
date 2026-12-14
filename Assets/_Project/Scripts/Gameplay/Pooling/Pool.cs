@@ -23,6 +23,12 @@ namespace KingdomLastStand.Gameplay.Pooling
 
         private T Create()
         {
+            if (prefab == null)
+            {
+                Debug.LogError("Cannot create pool object from a null prefab.");
+                return null;
+            }
+
             T instance = Object.Instantiate(prefab, parent);
             PoolManager.Instance.RegisterInstance(instance, this);
             instance.gameObject.SetActive(false);
@@ -32,32 +38,63 @@ namespace KingdomLastStand.Gameplay.Pooling
 
         public T Get()
         {
-            if (objects.Count == 0)
+            while (objects.Count > 0)
             {
-                Create();
+                T instance = objects.Dequeue();
+
+                if (instance == null)
+                {
+                    continue;
+                }
+
+                if (activeObjects.Contains(instance))
+                {
+                    Debug.LogWarning($"Attempted to spawn an already active pooled object: {instance.name}");
+                    continue;
+                }
+
+                activeObjects.Add(instance);
+                instance.gameObject.SetActive(true);
+
+                if (instance is IPoolable poolable)
+                {
+                    poolable.OnSpawn();
+                }
+
+                return instance;
             }
 
-            T instance = objects.Dequeue();
+            T created = Create();
 
-            if (activeObjects.Contains(instance))
+            if (created == null)
             {
-                Debug.LogWarning($"Attempted to spawn an already active pooled object: {instance.name}");
-                return Get();
+                return null;
             }
 
-            activeObjects.Add(instance);
-            instance.gameObject.SetActive(true);
-
-            if (instance is IPoolable poolable)
+            if (objects.Count > 0)
             {
-                poolable.OnSpawn();
+                T instance = objects.Dequeue();
+                activeObjects.Add(instance);
+                instance.gameObject.SetActive(true);
+
+                if (instance is IPoolable poolable)
+                {
+                    poolable.OnSpawn();
+                }
+
+                return instance;
             }
 
-            return instance;
+            return null;
         }
 
         public void Release(T instance)
         {
+            if (instance == null)
+            {
+                return;
+            }
+
             if (!activeObjects.Contains(instance))
             {
                 Debug.LogWarning($"Attempted to release an inactive pooled object: {instance.name}");

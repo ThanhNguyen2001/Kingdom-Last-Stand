@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b99bbfb5d7358b4b8da36165abdb4ba, type: 3}
   m_Name: ArcherTowerData
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Data.TowerData
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Data.TowerData
   BuildCost: 50
   TargetType: 3
   Levels:

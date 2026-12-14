@@ -13,6 +13,11 @@ namespace KingdomLastStand.Towers.Strategies
 
             foreach (Enemy enemy in enemies)
             {
+                if (enemy == null || enemy.Health == null || !enemy.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
                 float distance = Vector2.Distance(tower.transform.position, enemy.transform.position);
 
                 if (distance > tower.Range)

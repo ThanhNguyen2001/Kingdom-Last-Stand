@@ -9,29 +9,35 @@ namespace KingdomLastStand.Gameplay.Managers
         private int startingGold = 100;
         [SerializeField]
         private int currentGold;
+
         public int CurrentGold => currentGold;
 
         private void Awake()
         {
-            currentGold = startingGold;
+            currentGold = Mathf.Max(0, startingGold);
             GameEvents.OnGoldChanged?.Invoke(currentGold);
         }
 
         public bool CanAfford(int cost)
         {
-            return currentGold >= cost;
+            return cost >= 0 && currentGold >= cost;
         }
 
         public void AddGold(int amount)
         {
-            currentGold += amount;
+            if (amount <= 0)
+            {
+                return;
+            }
+
+            currentGold = Mathf.Max(0, currentGold + amount);
             Debug.Log($"Gold +{amount} => {currentGold}");
             GameEvents.OnGoldChanged?.Invoke(currentGold);
         }
 
         public bool SpendGold(int amount)
         {
-            if (!CanAfford(amount))
+            if (amount < 0 || !CanAfford(amount))
             {
                 return false;
             }

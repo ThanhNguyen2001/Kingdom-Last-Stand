@@ -48,16 +48,26 @@ namespace KingdomLastStand.Gameplay.Towers
             }
 
             Enemy[] targets = enemyManager.Enemies
-                .Where(enemy => enemy != null && enemy.Health != null)
+                .Where(enemy => enemy != null
+                    && enemy.Health != null
+                    && enemy.BuffController != null
+                    && enemy.Movement != null
+                    && enemy.gameObject.activeInHierarchy)
                 .OrderBy(enemy => UnityEngine.Vector2.Distance(primaryEnemy.transform.position, enemy.transform.position))
-                .Take(ChainCount).ToArray();
+                .Take(ChainCount)
+                .ToArray();
 
             float currentDamage = Damage;
 
             foreach (Enemy enemy in targets)
             {
                 enemy.Health.TakeDamage(currentDamage);
-                enemy.BuffController.AddBuff(new ShockBuff(enemy.Movement, BuffDuration));
+
+                if (enemy.BuffController != null && enemy.Movement != null)
+                {
+                    enemy.BuffController.AddBuff(new ShockBuff(enemy.Movement, BuffDuration));
+                }
+
                 currentDamage *= DamageFalloff;
             }
         }

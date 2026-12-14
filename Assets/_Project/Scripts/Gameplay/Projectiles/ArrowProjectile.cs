@@ -25,15 +25,14 @@ namespace KingdomLastStand.Gameplay.Projectiles
         {
             if (target == null)
             {
-                PoolManager.Instance.Release(this);
+                PoolManager.Instance?.Release(this);
                 return;
             }
 
-            transform.position = Vector3.MoveTowards(transform.position, 
+            transform.position = Vector3.MoveTowards(transform.position,
                 target.position, speed * Time.deltaTime);
-            float distance = Vector3.Distance(transform.position, target.position);
 
-            if (distance < 0.1f)
+            if (Vector3.Distance(transform.position, target.position) < 0.1f)
             {
                 HitTarget();
             }
@@ -41,14 +40,13 @@ namespace KingdomLastStand.Gameplay.Projectiles
 
         private void HitTarget()
         {
-            IDamageable damageable = target.GetComponent<IDamageable>();
-
-            if (damageable != null)
+            if (target != null)
             {
-                damageable.TakeDamage(damage);
+                IDamageable damageable = target.GetComponent<IDamageable>();
+                damageable?.TakeDamage(damage);
             }
 
-            PoolManager.Instance.Release(this);
+            PoolManager.Instance?.Release(this);
         }
 
         public void OnSpawn()

@@ -547,7 +547,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eef93cf2c72a5c34990d90dd150aaf8e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Managers.GameManager
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Managers.GameManager
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

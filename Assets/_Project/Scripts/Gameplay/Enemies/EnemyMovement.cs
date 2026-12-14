@@ -17,13 +17,35 @@ namespace KingdomLastStand.Gameplay.Enemies
         public void Initialize(PathManager path)
         {
             pathManager = path;
+
+            if (pathManager == null || pathManager.WaypointCount == 0)
+            {
+                Debug.LogError($"EnemyMovement '{name}' has no valid path.", this);
+                enabled = false;
+                return;
+            }
+
+            Transform firstWaypoint = pathManager.GetWaypoint(0);
+
+            if (firstWaypoint == null)
+            {
+                Debug.LogError($"EnemyMovement '{name}' cannot find waypoint 0.", this);
+                enabled = false;
+                return;
+            }
+
             ResetMovement();
-            transform.position = pathManager.GetWaypoint(0).position;
+            enabled = true;
+            transform.position = firstWaypoint.position;
         }
 
         private void Update()
         {
-            if (pathManager == null) return;
+            if (pathManager == null)
+            {
+                return;
+            }
+
             Move();
         }
 
@@ -38,10 +60,17 @@ namespace KingdomLastStand.Gameplay.Enemies
                 }
 
                 return;
-            }   
+            }
 
             Transform targetWaypoint = pathManager.GetWaypoint(currentWaypointIndex);
-            transform.position = Vector3.MoveTowards(transform.position, 
+
+            if (targetWaypoint == null)
+            {
+                Debug.LogError($"EnemyMovement '{name}' found a missing waypoint at index {currentWaypointIndex}.", this);
+                return;
+            }
+
+            transform.position = Vector3.MoveTowards(transform.position,
                 targetWaypoint.position, moveSpeed * speedMultiplier * Time.deltaTime);
 
             if (Vector3.Distance(transform.position, targetWaypoint.position) < 0.05f)
@@ -59,7 +88,7 @@ namespace KingdomLastStand.Gameplay.Enemies
 
         public void SetSpeedMultiplier(float multiplier)
         {
-            speedMultiplier = multiplier;
+            speedMultiplier = Mathf.Clamp01(multiplier);
         }
 
         public void SetMoveSpeed(float speed)

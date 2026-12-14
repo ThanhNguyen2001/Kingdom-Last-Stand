@@ -61,7 +61,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 788f42157807f1346a9859e47f09f457, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Enemies.Enemy
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Enemies.Enemy
   enemyData: {fileID: 11400000, guid: e1abb792fb7c0604db9a98189108e9f7, type: 2}
   health: {fileID: 7481177858766416869}
   castleDamage: 1
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eac4de493c00de04cae1d45b9080e6ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KingdomLastStand.Enemies.EnemyMovement
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Enemies.EnemyMovement
   moveSpeed: 2
 --- !u!114 &6166814459301823693
 MonoBehaviour:
