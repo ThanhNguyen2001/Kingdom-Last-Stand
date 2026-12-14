@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b99bbfb5d7358b4b8da36165abdb4ba, type: 3}
   m_Name: LightningTowerData
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Data.TowerData
-  BuildCost: 0
+  TowerId: Lightning
+  UnlockedByDefault: 1
+  BuildCost: 150
   TargetType: 0
   Levels:
   - Damage: 20

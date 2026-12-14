@@ -260,6 +260,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bd47468a6404ae48bcc128109acdb45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Towers.IceTower
-  towerData: {fileID: 11400000, guid: 1e8d242c1d8aa7745aa8a979684edd6f, type: 2}
+  towerData: {fileID: 11400000, guid: 719aba063b3a0c54d95b4abe84ecdd66, type: 2}
   currentLevel: 0
   projectilePrefab: {fileID: 1198385215749279539, guid: aa67fe2fbfd382147a9565c5373e6d94, type: 3}

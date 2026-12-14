@@ -1,4 +1,5 @@
-﻿using KingdomLastStand.Gameplay.Managers;
+﻿using KingdomLastStand.Core.SaveSystem;
+using KingdomLastStand.Gameplay.Managers;
 using UnityEngine;
 
 namespace KingdomLastStand.Gameplay.Towers
@@ -38,6 +39,27 @@ namespace KingdomLastStand.Gameplay.Towers
             if (towerPrefab == null || towerPrefab.TowerData == null)
             {
                 Debug.LogError($"Tower prefab or TowerData is missing on {name}", this);
+                return;
+            }
+
+            ProgressionManager progression = FindFirstObjectByType<ProgressionManager>();
+
+            bool towerUnlocked;
+
+            if (progression != null)
+            {
+                towerUnlocked = progression.IsTowerUnlocked(towerPrefab.TowerData);
+            }
+            else
+            {
+                towerUnlocked = towerPrefab.TowerData.UnlockedByDefault
+                    || (!string.IsNullOrWhiteSpace(towerPrefab.TowerData.TowerId)
+                        && SaveManager.GetOrCreate().IsTowerUnlocked(towerPrefab.TowerData.TowerId));
+            }
+
+            if (!towerUnlocked)
+            {
+                Debug.Log($"Tower Locked: {towerPrefab.TowerData.TowerId}");
                 return;
             }
 

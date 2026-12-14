@@ -1,5 +1,3 @@
-File: Assets\_Project\ScriptableObjects\TowerData\IceTowerData.asset
-````````
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
@@ -14,24 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b99bbfb5d7358b4b8da36165abdb4ba, type: 3}
   m_Name: IceTowerData
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Data.TowerData
-  BuildCost: 0
+  TowerId: Ice
+  UnlockedByDefault: 1
+  BuildCost: 150
   TargetType: 0
   Levels:
-  - Damage: 5
+  - Damage: 20
     Range: 3
-    AttackRate: 1
-    UpgradeCost: 50
-    BuffDuration: 2
-    BuffValue: 0.5
-  - Damage: 8
-    Range: 3.5
-    AttackRate: 0.9
-    UpgradeCost: 75
-    BuffDuration: 2.5
-    BuffValue: 0.4
-  - Damage: 12
-    Range: 4
-    AttackRate: 0.8
+    AttackRate: 1.2
     UpgradeCost: 0
-    BuffDuration: 3
-    BuffValue: 0.3
+    BuffDuration: 0.4
+    BuffValue: 0
+  - Damage: 28
+    Range: 3.5
+    AttackRate: 1.1
+    UpgradeCost: 0
+    BuffDuration: 0.6
+    BuffValue: 0
+  - Damage: 40
+    Range: 4
+    AttackRate: 1
+    UpgradeCost: 0
+    BuffDuration: 0.8
+    BuffValue: 0

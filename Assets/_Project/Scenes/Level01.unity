@@ -272,7 +272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Towers.TowerSlot
   currentTower: {fileID: 0}
-  towerPrefab: {fileID: 8985736292532197710, guid: 856e0906d1b9a444ab9c6f6271da2f4a, type: 3}
+  towerPrefab: {fileID: 6304473675824959596, guid: bd709bf772bee2f479cf2305e7eb54e3, type: 3}
 --- !u!212 &167010126
 SpriteRenderer:
   serializedVersion: 2
@@ -637,6 +637,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1038213305}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &453507494
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 453507495}
+  - component: {fileID: 453507496}
+  m_Layer: 0
+  m_Name: ProgressionManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &453507495
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453507494}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2047200705}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &453507496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453507494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94c4fe3ad310d524da9668f4a1c15add, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Managers.ProgressionManager
 --- !u!1 &473958953
 GameObject:
   m_ObjectHideFlags: 0
@@ -1334,51 +1378,6 @@ Transform:
   - {fileID: 1339682058}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1076904571
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1076904573}
-  - component: {fileID: 1076904572}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1076904572
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1076904571}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2c3f40b8641f5e4da83a9e0f68b2dfd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: KingdomLastStand.Gameplay::FreezeDebug
-  enemy: {fileID: 0}
---- !u!4 &1076904573
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1076904571}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.66886, y: 0.09738, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1271068770
 GameObject:
   m_ObjectHideFlags: 0
@@ -1688,7 +1687,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Towers.TowerSlot
   currentTower: {fileID: 0}
-  towerPrefab: {fileID: 104696193429501719, guid: 30dd668d4eff27b42b9e949d3184a24a, type: 3}
+  towerPrefab: {fileID: 6304473675824959596, guid: bd709bf772bee2f479cf2305e7eb54e3, type: 3}
 --- !u!61 &1691175133
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2043,6 +2042,7 @@ Transform:
   - {fileID: 11486013}
   - {fileID: 18276159}
   - {fileID: 1271068771}
+  - {fileID: 453507495}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2138638308
@@ -2214,4 +2214,3 @@ SceneRoots:
   - {fileID: 808972024}
   - {fileID: 1955058335}
   - {fileID: 679466989}
-  - {fileID: 1076904573}

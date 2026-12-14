@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b99bbfb5d7358b4b8da36165abdb4ba, type: 3}
   m_Name: ArcherTowerData
   m_EditorClassIdentifier: KingdomLastStand.Gameplay::KingdomLastStand.Gameplay.Data.TowerData
+  TowerId: Archer
+  UnlockedByDefault: 1
   BuildCost: 50
   TargetType: 3
   Levels:
