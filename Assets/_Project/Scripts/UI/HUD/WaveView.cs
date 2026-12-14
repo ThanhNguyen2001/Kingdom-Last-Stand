@@ -14,7 +14,10 @@ namespace KingdomLastStand.UI.HUD
 
         private void Update()
         {
-            waveText.text = $"Wave {waveManager.CurrentWave}/{waveManager.TotalWaves}";
+            if (waveText != null && waveManager != null)
+            {
+                waveText.text = $"Wave {waveManager.CurrentWave}/{waveManager.TotalWaves}";
+            }
         }
     }
 }

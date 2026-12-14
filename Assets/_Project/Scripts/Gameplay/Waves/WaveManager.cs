@@ -24,6 +24,11 @@ namespace KingdomLastStand.Gameplay.Waves
         public int CurrentWave => currentWaveIndex + 1;
         public int TotalWaves => waves.Length;
 
+        [SerializeField]
+        private bool startOnAwake;
+
+        private bool levelStarted;
+
         private void OnEnable()
         {
             GameEvents.OnEnemyRemoved += HandleEnemyRemoved;
@@ -38,6 +43,19 @@ namespace KingdomLastStand.Gameplay.Waves
 
         private void Start()
         {
+            if (startOnAwake)
+            {
+                StartLevel();
+            }
+        }
+
+        public void StartLevel()
+        {
+            if (levelStarted)
+            {
+                return;
+            }
+
             if (!CreateEnemyPools())
             {
                 Debug.LogError("WaveManager could not create enemy pools.", this);
@@ -50,6 +68,8 @@ namespace KingdomLastStand.Gameplay.Waves
                 return;
             }
 
+            levelStarted = true;
+            GameEvents.OnWaveStart?.Invoke();
             StartCoroutine(RunLevel());
         }
 
