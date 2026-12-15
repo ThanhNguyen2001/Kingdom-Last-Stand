@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using KingdomLastStand.Enemies;
 
 namespace KingdomLastStand.Core
@@ -11,6 +11,9 @@ namespace KingdomLastStand.Core
         public static Action OnLevelWin;
         public static Action<int> OnGoldChanged;
         public static Action<int> OnLivesChanged;
+        public static Action<int> OnCastleHpChanged;
+        public static Action<int> OnWaveChanged;
+        public static Action<EnemyBase> OnEnemyReachedCastle;
 
         public static void ClearAll()
         {
@@ -20,6 +23,11 @@ namespace KingdomLastStand.Core
             OnLevelWin = null;
             OnGoldChanged = null;
             OnLivesChanged = null;
+            OnCastleHpChanged = null;
+            OnWaveChanged = null;
+            OnEnemyReachedCastle = null;
         }
     }
 }
+
+

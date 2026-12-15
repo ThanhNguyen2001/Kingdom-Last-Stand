@@ -198,6 +198,7 @@ namespace KingdomLastStand.Enemies
 
             isDead = true;
             activeBuffs.Clear();
+            EventBus.OnEnemyReachedCastle?.Invoke(this);
             ReturnToPool();
         }
 
